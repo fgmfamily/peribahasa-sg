@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOE Peribahasa Interaktif Singapura</title>
+  <!-- ===== ADD-ON (PRB): SUPABASE SETTINGS - FILL THESE TWO VALUES ONLY ===== -->
+  <script>
+    window.PRB_CONFIG = {
+      SUPABASE_URL: "https://sqfolbeafqlrwflkhusm.supabase.co",      // e.g. https://abcdxyz.supabase.co
+      SUPABASE_ANON_KEY: "sb_publishable_yYg5w2T8HdBksuNQoDABuA_5Q5vO37C" // the PUBLIC anon key only, never the secret/service key
+    };
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#059669">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- ===== END ADD-ON (PRB) HEAD ===== -->
+  
+  <!-- Google Fonts: Lexend for high ADHD/Dyslexia legibility & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lexend', 'Plus Jakarta Sans', 'sans-serif'],
+            dyslexic: ['Comic Neue', 'cursive', 'sans-serif']
+          },
+          colors: {
+            moe: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global smooth font scaling transition */
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* ADHD & DLD sentence spacing styles */
+    .sentence-spaced {
+      line-height: 2.3;
+      letter-spacing: 0.025em;
+      word-spacing: 0.08em;
+    }
+
+    .sentence-item {
+      display: inline;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Word-by-word interactive dictionary styling */
+    .interactive-word {
+      cursor: pointer;
+      display: inline-block;
+      padding: 1px 3px;
+      border-radius: 6px;
+      border-bottom: 2px dotted #10b981;
+      transition: all 0.15s ease-in-out;
+    }
+
+    .interactive-word:hover {
+      background-color: #d1fae5;
+      color: #065f46;
+      border-bottom-style: solid;
+      transform: translateY(-1px);
+    }
+
+    /* MCQ Option styles: Clean, soft, readable, and NON-BOLD */
+    .mcq-option-btn {
+      font-weight: 400 !important;
+      letter-spacing: 0.015em;
+      line-height: 1.6;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mcq-option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -2px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Dyslexia mode overrides */
+    body.dyslexia-active {
+      font-family: 'Comic Neue', 'Lexend', cursive, sans-serif !important;
+      letter-spacing: 0.05em !important;
+      word-spacing: 0.12em !important;
+    }
+
+    body.dyslexia-active .sentence-spaced {
+      line-height: 2.6 !important;
+    }
+
+    /* Custom animated progress bar */
+    .progress-bar-fill {
+      transition: width 0.4s ease-out;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .brake-pulse {
+      animation: pulse-ring 1.5s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 text-xl font-bold">
+          🇲🇬
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base md:text-lg font-bold text-slate-800 tracking-tight leading-tight">
+              Peribahasa Interaktif MOE
+            </h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              60 Rasmi
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            Sukatan Pelajaran Bahasa Melayu Sekolah Rendah Singapura (P3 – P6)
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: App-Wide Font Resize (A- / A+), Dyslexia Mode, Brek Minda -->
+      <div class="flex items-center flex-wrap gap-2">
+        
+        <!-- App-Wide Font Resize Controls -->
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1 gap-1 shadow-2xs" title="Ubah saiz tulisan seluruh aplikasi">
+          <button onclick="changeFontSize(-10)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs active:scale-95 transition" title="Kecilkan tulisan (A-)">
+            A-
+          </button>
+          <span id="fontSizeDisplay" class="text-xs font-semibold px-1 text-slate-600 select-none min-w-[42px] text-center">
+            100%
+          </span>
+          <button onclick="changeFontSize(10)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm active:scale-95 transition" title="Besarkan tulisan (A+)">
+            A+
+          </button>
+        </div>
+
+        <!-- Impulse Brake (Brek Minda) Toggle -->
+        <button id="toggleBrakeBtn" onclick="toggleBrakeSystem()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition shadow-2xs" title="Kawal dorongan tergesa-gesa menjawab (ADHD scaffolding)">
+          <span id="brakeIcon" class="text-sm">⏱️</span>
+          <span class="hidden md:inline">Brek Minda:</span>
+          <span id="brakeStatusText" class="font-bold">3s Aktif</span>
+        </button>
+
+        <!-- Dyslexia Font Toggle -->
+        <button id="dyslexiaBtn" onclick="toggleDyslexiaMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200 transition shadow-2xs" title="Mod Mesra Disleksia (Jarak & fon jelas)">
+          <span>📖</span>
+          <span class="hidden md:inline">Fon Mudah</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Category Tabs Navigation -->
+    <div class="max-w-5xl mx-auto px-4 pb-2 pt-1 flex items-center justify-between overflow-x-auto gap-2 border-t border-slate-100/80">
+      <div class="flex items-center gap-2 min-w-max">
+        
+        <!-- Tab 1: P3-P4 -->
+        <button id="tab-p3p4" onclick="switchLevel('p3p4')" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm shadow-emerald-600/30">
+          <span>🌱</span>
+          <span>Darjah 3 & 4 (30 Peribahasa)</span>
+        </button>
+
+        <!-- Tab 2: P5-P6 -->
+        <button id="tab-p5p6" onclick="switchLevel('p5p6')" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <span>🌳</span>
+          <span>Darjah 5 & 6 (30 Peribahasa)</span>
+        </button>
+
+        <!-- Tab 3: Campuran P3-P6 -->
+        <button id="tab-mixed" onclick="switchLevel('mixed')" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <span>🎯</span>
+          <span>Campuran (P3 – P6)</span>
+        </button>
+
+        <!-- Tab 4: Kamus 60 MOE -->
+        <button id="tab-kamus" onclick="switchLevel('kamus')" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <span>📚</span>
+          <span>Kamus 60 MOE</span>
+        </button>
+      </div>
+
+      <!-- Quick Reset Button -->
+      <button onclick="restartCurrentQuiz()" class="text-xs text-slate-500 hover:text-emerald-700 font-semibold px-2 py-1 rounded-lg hover:bg-slate-100 flex items-center gap-1 transition" title="Mula semula latihan">
+        <span>🔄</span>
+        <span class="hidden sm:inline">Mula Semula</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 w-full flex-1">
+    
+    <!-- LATIHAN VIEW CONTAINER -->
+    <div id="quizView">
+      
+      <!-- Progress Bar & Score Cards -->
+      <div class="mb-5 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <!-- Question Counter & Visual Progress -->
+        <div class="w-full md:w-1/2">
+          <div class="flex justify-between items-center text-xs font-semibold text-slate-600 mb-1.5">
+            <span id="levelIndicatorBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+              Darjah 3 & 4
+            </span>
+            <span id="questionCounterText" class="font-bold text-slate-700">
+              Soalan 1 / 30
+            </span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/60 p-0.5">
+            <div id="progressBar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full progress-bar-fill" style="width: 3.33%;"></div>
+          </div>
+        </div>
+
+        <!-- Score & Streak Metrics -->
+        <div class="flex items-center justify-end gap-3 w-full md:w-auto">
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200/70 px-3.5 py-1.5 rounded-xl">
+            <span class="text-base">🏆</span>
+            <div>
+              <div class="text-[10px] uppercase font-bold text-emerald-700">Markah</div>
+              <div id="scoreDisplay" class="text-sm font-bold text-emerald-900 leading-none">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-200/70 px-3.5 py-1.5 rounded-xl">
+            <span class="text-base">🔥</span>
+            <div>
+              <div class="text-[10px] uppercase font-bold text-amber-700">Berturut</div>
+              <div id="streakDisplay" class="text-sm font-bold text-amber-900 leading-none">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card Body -->
+      <div class="bg-white rounded-3xl p-5 md:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+        
+        <!-- Top Toolbar of Question: Audio, Clue & Hidden Scenario Translation Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm shadow-2xs" id="qBadgeNum">
+              1
+            </span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Situasi Sekolah & Harian Singapura
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Audio Read Aloud Question Button -->
+            <button id="btnReadScenario" onclick="speakScenarioText()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition active:scale-95 shadow-2xs">
+              <span id="btnReadScenarioIcon" class="text-sm">🔊</span>
+              <span id="btnReadScenarioText">Dengar Soalan</span>
+            </button>
+
+            <!-- Show Clue / Scaffolding Button -->
+            <button onclick="toggleClueBox()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition active:scale-95 shadow-2xs">
+              <span class="text-sm">💡</span>
+              <span>Petunjuk</span>
+            </button>
+
+            <!-- Toggle Scenario English Translation Button -->
+            <button id="scenarioEnToggleBtn" onclick="toggleScenarioTranslation()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200 transition active:scale-95 shadow-2xs" title="Papar atau sembunyikan terjemahan Bahasa Inggeris">
+              <span>🇬🇧</span>
+              <span id="scenarioEnToggleBtnText">Terjemahan Situasi (EN)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clue / Keyword Breakdown Box -->
+        <div id="clueBox" class="hidden mb-5 bg-amber-50/80 border border-amber-200 p-4 rounded-2xl text-xs md:text-sm text-amber-900 transition-all">
+          <div class="font-bold flex items-center gap-1.5 mb-1 text-amber-800">
+            <span>🔍</span>
+            <span>Petunjuk Konteks (Scaffolding):</span>
+          </div>
+          <p id="clueText" class="leading-relaxed">Perhatikan perlakuan watak utama dalam cerita ini.</p>
+        </div>
+
+        <!-- Interactive Scenario Area -->
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl">
+              <span>👆</span>
+              <span>Tip Pintar: <strong>Klik mana-mana perkataan</strong> dalam ayat latihan untuk semak maksud Bahasa Inggeris.</span>
+            </div>
+          </div>
+
+          <!-- Scenario Sentences Container -->
+          <div id="scenarioContainer" class="text-base md:text-lg text-slate-800 sentence-spaced font-sans">
+            <!-- Dynamic scenario words injected here -->
+          </div>
+
+          <!-- English Scenario Meaning Box (Hidden by default) -->
+          <div id="scenarioEnBox" class="hidden mt-4 p-4 rounded-2xl bg-sky-50/90 border border-sky-200 shadow-2xs transition-all">
+            <div class="flex items-start justify-between gap-3 text-sky-950 text-xs md:text-sm">
+              <div class="flex items-start gap-2.5">
+                <span class="text-lg select-none">🇬🇧</span>
+                <div>
+                  <span class="font-bold block text-[11px] uppercase tracking-wider text-sky-800">
+                    Maksud Situasi (English Translation):
+                  </span>
+                  <p id="scenarioEnContent" class="italic mt-1 leading-relaxed text-sky-900 font-medium">
+                    Translation loads here...
+                  </p>
+                </div>
+              </div>
+              <button onclick="toggleScenarioTranslation(false)" class="text-sky-600 hover:text-sky-900 font-bold text-xs p-1.5 rounded-lg hover:bg-sky-100 transition" title="Sembunyikan Terjemahan">
+                ✕ Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impulse Brake Status Banner -->
+        <div id="impulseBrakeBanner" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-200 text-amber-800 flex items-center justify-center font-bold text-xs animate-spin">
+              ⏳
+            </span>
+            <span><strong>Brek Minda Aktif:</strong> Baca situasi dengan teliti sebelum memilih jawapan...</span>
+          </div>
+          <span id="brakeCountdownDisplay" class="font-mono font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">
+            3s
+          </span>
+        </div>
+
+        <!-- MCQ Options Grid (4 Non-Bold Choices) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6" id="mcqOptionsGrid">
+          <!-- Dynamic 4 MCQ options rendered here -->
+        </div>
+
+        <!-- Feedback & Explanation Panel -->
+        <div id="explanationPanel" class="hidden rounded-2xl p-5 border transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold">
+              ✅
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 id="feedbackTitle" class="text-base font-bold text-slate-800">
+                  Tahniah, Tepat Sekali!
+                </h3>
+                <button onclick="speakOfficialExplanation()" class="flex items-center gap-1 text-xs text-emerald-800 hover:text-emerald-950 font-semibold px-2 py-1 rounded-lg bg-emerald-100/70 border border-emerald-200 transition">
+                  <span>🔊</span>
+                  <span>Dengar Makna</span>
+                </button>
+              </div>
+
+              <!-- Official MOE Meaning -->
+              <div class="p-3 bg-white/80 rounded-xl border border-slate-200 mb-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                  Makna Rasmi Sukatan Pelajaran MOE:
+                </span>
+                <p id="officialMeaningText" class="text-sm font-semibold text-slate-800">
+                  -
+                </p>
+              </div>
+
+              <!-- English Idiom Meaning -->
+              <div class="p-3 bg-sky-50/70 rounded-xl border border-sky-100 mb-3 text-xs text-sky-900">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 block mb-0.5">
+                  English Equivalent:
+                </span>
+                <p id="englishMeaningText" class="italic font-medium">
+                  -
+                </p>
+              </div>
+
+              <!-- Contextual Note -->
+              <p id="contextNoteText" class="text-xs text-slate-600 leading-relaxed mb-4">
+                -
+              </p>
+
+              <!-- Next Question Button -->
+              <button onclick="handleNextQuestion()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>Soalan Seterusnya</span>
+                <span>➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KAMUS 60 MOE VIEW -->
+    <div id="kamusView" class="hidden">
+      <div class="bg-white rounded-3xl p-5 md:p-8 border border-slate-200 shadow-sm">
+        
+        <!-- Header & Search -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-100 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>📚</span>
+              <span>Kamus 60 Peribahasa Sukatan MOE</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Rujukan lengkap rasmi 30 simpulan bahasa P3–P4 & 30 peribahasa P5–P6
+            </p>
+          </div>
+
+          <div class="w-full md:w-72 relative">
+            <input type="text" id="kamusSearchInput" oninput="filterKamusItems()" placeholder="Cari peribahasa atau maksud..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-emerald-500 focus:bg-white transition">
+            <span class="absolute left-3 top-2.5 text-xs text-slate-400">🔍</span>
+          </div>
+        </div>
+
+        <!-- Filter Sub-Tabs for Kamus -->
+        <div class="flex gap-2 mb-5">
+          <button id="kamusFilterAll" onclick="setKamusFilter('all')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            Semua (60)
+          </button>
+          <button id="kamusFilterP3" onclick="setKamusFilter('p3p4')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">
+            Darjah 3 & 4 (30)
+          </button>
+          <button id="kamusFilterP5" onclick="setKamusFilter('p5p6')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">
+            Darjah 5 & 6 (30)
+          </button>
+        </div>
+
+        <!-- Kamus List Grid -->
+        <div id="kamusGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated from APPROVED 60 DATABASE -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Quiz Completion Modal -->
+    <div id="completionModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full border border-slate-200 shadow-2xl text-center">
+        <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto mb-4">
+          🎉
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-1">Syabas & Tahniah!</h3>
+        <p class="text-xs text-slate-500 mb-5">Anda telah melengkapkan pusingan latihan peribahasa ini.</p>
+        
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-6 flex justify-around">
+          <div>
+            <span class="text-[10px] uppercase font-bold text-slate-400 block">Markah Akhir</span>
+            <span id="finalScoreDisplay" class="text-2xl font-black text-emerald-600">0</span>
+          </div>
+          <div class="w-px bg-slate-200"></div>
+          <div>
+            <span class="text-[10px] uppercase font-bold text-slate-400 block">Ketepatan</span>
+            <span id="finalAccuracyDisplay" class="text-2xl font-black text-slate-800">100%</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="closeCompletionModal(true)" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 active:scale-95 transition">
+            Ulang Kategori Ini
+          </button>
+          <button onclick="closeCompletionModal(false)" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm active:scale-95 transition">
+            Pilih Tahap Lain
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Interactive Vocabulary Dictionary Modal -->
+  <div id="wordDictionaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl p-5 max-w-sm w-full border border-slate-200 shadow-2xl relative transition-all" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="text-base">📖</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kamus Mini Latihan</span>
+        </div>
+        <button onclick="closeWordModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center transition" title="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <div class="mb-4">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h4 id="dictWordMalay" class="text-lg font-bold text-slate-900">
+            perkataan
+          </h4>
+          <button id="btnSpeakWord" onclick="speakMalayWord()" class="flex items-center gap-1 text-xs text-emerald-800 hover:text-emerald-950 font-semibold px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 transition">
+            <span id="btnSpeakWordIcon">🔊</span>
+            <span id="btnSpeakWordText">Sebut</span>
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-500 mb-2" id="dictRootWord">
+          Kata dasar: -
+        </div>
+        <div class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs md:text-sm text-emerald-950 font-medium leading-relaxed">
+          <span class="text-[10px] font-bold uppercase text-emerald-800 block mb-0.5">Maksud Bahasa Inggeris (English Meaning):</span>
+          <span id="dictWordEnglish">English equivalent...</span>
+        </div>
+      </div>
+
+      <button onclick="closeWordModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+        ✕ Tutup (Close)
+      </button>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+        <span>Sukatan Pelajaran Bahasa Melayu Sekolah Rendah Kementerian Pendidikan Singapura (MOE)</span>
+      </div>
+      <div>
+        <span>60 Senarai Rasmi (30 P3-P4 & 30 P5-P6)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       COMPREHENSIVE VOCABULARY DICTIONARY (ALL 60 SCENARIOS + GRAMMAR)
+       Maps individual words to contextual English meanings & base root forms.
+       ========================================================================== */
+    const VOCAB_DICTIONARY = {
+      // Demonstratives, Conjunctions & Prepositions
+      "itu": { en: "that / the (demonstrative pointer)", root: "itu" },
+      "ini": { en: "this / these (demonstrative pointer)", root: "ini" },
+      "yang": { en: "which / that / who (relative connector)", root: "yang" },
+      "di": { en: "at / in / on (location)", root: "di" },
+      "ke": { en: "to / toward (direction)", root: "ke" },
+      "dari": { en: "from (place / time / direction)", root: "dari" },
+      "daripada": { en: "from / of / out of (person, comparison, origin)", root: "daripada" },
+      "kepada": { en: "to (recipient / person)", root: "pada" },
+      "pada": { en: "at / on / in (time or condition)", root: "pada" },
+      "dan": { en: "and", root: "dan" },
+      "atau": { en: "or", root: "atau" },
+      "tetapi": { en: "but / however", root: "tetapi" },
+      "namun": { en: "however / yet / nevertheless", root: "namun" },
+      "kerana": { en: "because / since", root: "kerana" },
+      "oleh": { en: "by / due to", root: "oleh" },
+      "sebab": { en: "cause / reason / because", root: "sebab" },
+      "untuk": { en: "for / in order to", root: "untuk" },
+      "bagi": { en: "for", root: "bagi" },
+      "demi": { en: "for the sake of", root: "demi" },
+      "dengan": { en: "with / using", root: "dengan" },
+      "tanpa": { en: "without", root: "tanpa" },
+      "tentang": { en: "about / regarding", root: "tentang" },
+      "mengenai": { en: "concerning / regarding", root: "kena" },
+      "terhadap": { en: "towards / regarding", root: "hadap" },
+      "antara": { en: "between / among", root: "antara" },
+      "sebagai": { en: "as / in the capacity of", root: "bagai" },
+      "seperti": { en: "like / such as / resembling", root: "seperti" },
+      "bagai": { en: "like / akin to", root: "bagai" },
+      "ibarat": { en: "akin to / as if", root: "ibarat" },
+      "persis": { en: "just like / exactly as", root: "persis" },
+      "bak": { en: "like / resembling", root: "bak" },
+      "agar": { en: "so that / in order that", root: "agar" },
+      "supaya": { en: "so that / in order to", root: "supaya" },
+      "walaupun": { en: "although / even though", root: "walau" },
+      "meskipun": { en: "even though / despite", root: "meski" },
+      "apabila": { en: "when / upon", root: "bila" },
+      "semasa": { en: "during / while", root: "masa" },
+      "setelah": { en: "after / having finished", root: "telah" },
+      "sebelum": { en: "before", root: "belum" },
+      "selepas": { en: "after", root: "lepas" },
+      "sejak": { en: "since / starting from", root: "sejak" },
+      "hingga": { en: "until / up to", root: "hingga" },
+      "ketika": { en: "when / at the moment", root: "ketika" },
+      "kini": { en: "now / currently", root: "kini" },
+      "tidak": { en: "not / no", root: "tidak" },
+      "bukan": { en: "not (negating nouns)", root: "bukan" },
+      "jangan": { en: "do not / don't", root: "jangan" },
+      "sudah": { en: "already", root: "sudah" },
+      "telah": { en: "already / has done", root: "telah" },
+      "sedang": { en: "currently / in the middle of", root: "sedang" },
+      "akan": { en: "will / shall", root: "akan" },
+      "masih": { en: "still", root: "masih" },
+      "pernah": { en: "ever", root: "pernah" },
+      "boleh": { en: "can / permitted to", root: "boleh" },
+      "dapat": { en: "able to / can / obtain", root: "dapat" },
+      "hendak": { en: "intending to / want to", root: "hendak" },
+      "mahu": { en: "want / wish", root: "mahu" },
+      "terus": { en: "immediately / straight away", root: "terus" },
+      "segera": { en: "immediately / promptly", root: "segera" },
+      "pasti": { en: "definitely / surely", root: "pasti" },
+      "pun": { en: "also / even / as well", root: "pun" },
+      "jua": { en: "also / still / nevertheless", root: "jua" },
+      "lagi": { en: "more / again / still", root: "lagi" },
+      "sahaja": { en: "only / merely / simply", root: "sahaja" },
+      "hanya": { en: "only / just", root: "hanya" },
+      "malah": { en: "in fact / but rather", root: "malah" },
+      "amat": { en: "very / extremely", root: "amat" },
+      "sangat": { en: "very / highly", root: "sangat" },
+      "sungguh": { en: "truly / very / really", root: "sungguh" },
+      "paling": { en: "most (superlative)", root: "paling" },
+      "selalu": { en: "always", root: "selalu" },
+      "sentiasa": { en: "always / constantly", root: "sentiasa" },
+      "sering": { en: "often / frequently", root: "sering" },
+      "kerap": { en: "frequently / repeatedly", root: "kerap" },
+      "jarang": { en: "rarely / seldom", root: "jarang" },
+      "semua": { en: "all / everyone / everything", root: "semua" },
+      "para": { en: "all (group of people indicator)", root: "para" },
+      "setiap": { en: "each / every", root: "tiap" },
+      "kedua-dua": { en: "both", root: "dua" },
+      "beberapa": { en: "several / a few", root: "berapa" },
+      "banyak": { en: "many / a lot / much", root: "banyak" },
+      "sedikit": { en: "a little / few", root: "dikit" },
+      "kurang": { en: "less / under / lacking", root: "kurang" },
+      "satu": { en: "one", root: "satu" },
+      "dua": { en: "two", root: "dua" },
+      "tiga": { en: "three", root: "tiga" },
+      "empat": { en: "four", root: "empat" },
+      "lima": { en: "five", root: "lima" },
+      "enam": { en: "six", root: "enam" },
+      "lapan": { en: "eight", root: "lapan" },
+      "puluh": { en: "tens", root: "puluh" },
+      "mereka": { en: "they / them / their", root: "mereka" },
+      "dia": { en: "he / she / him / her", root: "dia" },
+      "ia": { en: "it / he / she", root: "ia" },
+      "kami": { en: "we / us (excluding listener)", root: "kami" },
+      "kita": { en: "we / us (including listener)", root: "kita" },
+      "saya": { en: "I / me / my", root: "saya" },
+      "sesiapa": { en: "anyone / whoever", root: "siapa" },
+      "dalam": { en: "in / inside / deep", root: "dalam" },
+      "luar": { en: "outside / outer", root: "luar" },
+      "atas": { en: "on / above / top", root: "atas" },
+      "bawah": { en: "under / below", root: "bawah" },
+      "tengah": { en: "middle / center", root: "tengah" },
+
+      // Character & Location Names
+      "haziq": { en: "Haziq (student character name)", root: "haziq" },
+      "alya": { en: "Alya (student character name)", root: "alya" },
+      "farah": { en: "Farah (teacher's name)", root: "farah" },
+      "luqman": { en: "Luqman (student character name)", root: "luqman" },
+      "imran": { en: "Imran (student character name)", root: "imran" },
+      "danish": { en: "Danish (student character name)", root: "danish" },
+      "aidil": { en: "Aidil (student character name)", root: "aidil" },
+      "rahim": { en: "Rahim (Pak Cik Rahim / neighbor's name)", root: "rahim" },
+      "siti": { en: "Siti (teacher's name)", root: "siti" },
+      "halimah": { en: "Halimah (community resident's name)", root: "halimah" },
+      "danial": { en: "Danial (student character name)", root: "danial" },
+      "faizal": { en: "Faizal (student character name)", root: "faizal" },
+      "sarah": { en: "Sarah (student leader's name)", root: "sarah" },
+      "adam": { en: "Adam (student character name)", root: "adam" },
+      "rayyan": { en: "Rayyan (student character name)", root: "rayyan" },
+      "tan": { en: "Dr. Tan (community doctor's name)", root: "tan" },
+      "nurul": { en: "Nurul (student speaker's name)", root: "nurul" },
+      "syafiq": { en: "Syafiq (student character name)", root: "syafiq" },
+      "aiman": { en: "Aiman (student character name)", root: "aiman" },
+      "hakim": { en: "Hakim (student character name)", root: "hakim" },
+      "azman": { en: "Azman (student's brother name)", root: "azman" },
+      "amira": { en: "Amira (student character name)", root: "amira" },
+      "nadia": { en: "Nadia (student character name)", root: "nadia" },
+      "zahir": { en: "Zahir (student character name)", root: "zahir" },
+      "irfan": { en: "Irfan (student character name)", root: "irfan" },
+      "qayyim": { en: "Qayyim (student scout leader)", root: "qayyim" },
+      "razak": { en: "Encik Razak (community donor's name)", root: "razak" },
+      "ali": { en: "Ali (student teammate)", root: "ali" },
+      "muthu": { en: "Muthu (student teammate)", root: "muthu" },
+      "sufian": { en: "Sufian (student chess player)", root: "sufian" },
+      "kalsom": { en: "Nenek Kalsom (grandmother's name)", root: "kalsom" },
+      "kassim": { en: "Pak Kassim (family father's name)", root: "kassim" },
+      "singapura": { en: "Singapore (our nation)", root: "singapura" },
+      "marina": { en: "Marina (Marina Bay landmark)", root: "marina" },
+      "bay": { en: "Bay (part of Marina Bay)", root: "bay" },
+      "clementi": { en: "Clementi (town in western Singapore)", root: "clementi" },
+      "melaka": { en: "Melaka (historical state in Malaysia)", root: "melaka" },
+      "yio": { en: "Yio (part of Yio Chu Kang)", root: "yio" },
+      "chu": { en: "Chu (part of Yio Chu Kang)", root: "chu" },
+      "kang": { en: "Kang (Yio Chu Kang in Singapore)", root: "kang" },
+      "tampines": { en: "Tampines (town in eastern Singapore)", root: "tampines" },
+      "bedok": { en: "Bedok (town and library in Singapore)", root: "bedok" },
+      "jurong": { en: "Jurong (town in western Singapore)", root: "jurong" },
+      "east": { en: "East (part of Jurong East)", root: "east" },
+      "mrt": { en: "MRT (train network in Singapore)", root: "mrt" },
+      "ang": { en: "Ang (part of Ang Mo Kio)", root: "ang" },
+      "mo": { en: "Mo (part of Ang Mo Kio)", root: "mo" },
+      "kio": { en: "Kio (Ang Mo Kio residential town)", root: "kio" },
+      "toa": { en: "Toa (part of Toa Payoh)", root: "toa" },
+      "payoh": { en: "Payoh (pioneer HDB town in Singapore)", root: "payoh" },
+      "scdf": { en: "SCDF (Singapore Civil Defence Force)", root: "scdf" },
+      "nie": { en: "NIE (National Institute of Education)", root: "nie" },
+      "kampong": { en: "Kampong (historic quarter)", root: "kampong" },
+      "glam": { en: "Glam (historic Malay cultural district)", root: "glam" },
+
+      // School, Actions & Noun Vocabulary
+      "pasukan": { en: "team / squad", root: "pasukan" },
+      "pasukannya": { en: "his/her team", root: "pasukan" },
+      "tewas": { en: "defeated / lost", root: "tewas" },
+      "pusingan": { en: "round / stage", root: "pusing" },
+      "awal": { en: "early / preliminary", root: "awal" },
+      "pertandingan": { en: "competition / match", root: "tanding" },
+      "debat": { en: "debate", root: "debat" },
+      "kelas": { en: "class / classroom", root: "kelas" },
+      "hadir": { en: "attend / present", root: "hadir" },
+      "sesi": { en: "session", root: "sesi" },
+      "perbincangan": { en: "discussion / conference", root: "bincang" },
+      "bedah": { en: "post-mortem analysis", root: "bedah" },
+      "siasat": { en: "investigation / review", root: "siasat" },
+      "robot": { en: "robot", root: "robot" },
+      "mainan": { en: "toy", root: "main" },
+      "terhenti": { en: "stopped / halted", root: "henti" },
+      "padang": { en: "field / ground", root: "padang" },
+      "sekolah": { en: "school", root: "sekolah" },
+      "sekolahnya": { en: "his/her school", root: "sekolah" },
+      "menggantikan": { en: "to replace / substitute", root: "ganti" },
+      "bateri": { en: "battery", root: "bateri" },
+      "simpanan": { en: "spare / reserve", root: "simpan" },
+      "cikgu": { en: "teacher", root: "guru" },
+      "guru": { en: "teacher / instructor", root: "guru" },
+      "gurunya": { en: "his/her teacher", root: "guru" },
+      "mendapati": { en: "discovered / found out", root: "dapat" },
+      "bahawa": { en: "that (conjunction)", root: "bahawa" },
+      "seni": { en: "art", root: "seni" },
+      "lukis": { en: "drawing / sketching", root: "lukis" },
+      "lukisan": { en: "painting / drawing", root: "lukis" },
+      "pemandangan": { en: "scenery / landscape", root: "pandang" },
+      "ciptaannya": { en: "his/her creation", root: "cipta" },
+      "memenangi": { en: "won / triumphed", root: "menang" },
+      "pingat": { en: "medal", root: "pingat" },
+      "emas": { en: "gold", root: "emas" },
+      "badan": { en: "body", root: "badan" },
+      "badannya": { en: "his/her body", root: "badan" },
+      "kecil": { en: "small / young", root: "kecil" },
+      "baru": { en: "new / just recently", root: "baru" },
+      "darjah": { en: "primary grade / standard", root: "darjah" },
+      "mewakili": { en: "to represent", root: "wakil" },
+      "kejohanan": { en: "championship / tournament", root: "johan" },
+      "sepak": { en: "kick (sepak takraw)", root: "sepak" },
+      "takraw": { en: "rattan ball game", root: "takraw" },
+      "peringkat": { en: "level / stage", root: "tingkat" },
+      "zon": { en: "zone", root: "zon" },
+      "timur": { en: "east", root: "timur" },
+      "barat": { en: "west", root: "barat" },
+      "ketua": { en: "leader / head", root: "ketua" },
+      "menenangkan": { en: "calming / reassuring", root: "tenang" },
+      "rakan": { en: "friend / peer", root: "rakan" },
+      "rakan-rakan": { en: "friends / peers", root: "rakan" },
+      "rakan-rakannya": { en: "his/her friends", root: "rakan" },
+      "menyatakan": { en: "stating / explaining", root: "nyata" },
+      "mengumpul": { en: "to collect / raise", root: "kumpul" },
+      "dana": { en: "funds", root: "dana" },
+      "kebajikan": { en: "welfare / charity", root: "kebajikan" },
+      "mangsa": { en: "victim", root: "mangsa" },
+      "banjir": { en: "flood", root: "banjir" },
+      "ibu": { en: "mother", root: "ibu" },
+      "bapa": { en: "father", root: "bapa" },
+      "pemakanan": { en: "nutrition / diet", root: "makan" },
+      "sihat": { en: "healthy", root: "sihat" },
+      "anak": { en: "child", root: "anak" },
+      "anak-anak": { en: "children", root: "anak" },
+      "memastikan": { en: "ensuring / verifying", root: "pasti" },
+      "membawa": { en: "bringing / carrying", root: "bawa" },
+      "buah": { en: "fruit", root: "buah" },
+      "sikap": { en: "attitude / manner", root: "sikap" },
+      "sikapnya": { en: "his/her attitude", root: "sikap" },
+      "sopan": { en: "polite / courteous", root: "sopan" },
+      "menolong": { en: "helping / assisting", root: "tolong" },
+      "kedai": { en: "shop / store", root: "kedai" },
+      "runcit": { en: "sundry / provision", root: "runcit" },
+      "menjadi": { en: "becoming", root: "jadi" },
+      "datuk": { en: "grandfather", root: "datuk" },
+      "nenek": { en: "grandmother", root: "nenek" },
+      "neneknya": { en: "his/her grandmother", root: "nenek" },
+      "pekedai": { en: "shopkeeper", root: "kedai" },
+      "buku": { en: "book", root: "buku" },
+      "memberikan": { en: "giving / offering", root: "beri" },
+      "diskaun": { en: "discount", root: "diskaun" },
+      "alat": { en: "instrument / device", root: "alat" },
+      "tulis": { en: "stationery / writing", root: "tulis" },
+      "murid": { en: "student / pupil", root: "murid" },
+      "murid-murid": { en: "students / pupils", root: "murid" },
+      "muridnya": { en: "his/her students", root: "murid" },
+      "keluarga": { en: "family", root: "keluarga" },
+      "memerlukan": { en: "needy / requiring", root: "perlu" },
+      "pengadil": { en: "referee / umpire", root: "adil" },
+      "perlawanan": { en: "match / game", root: "lawan" },
+      "hoki": { en: "hockey", root: "hoki" },
+      "dipuji": { en: "praised", root: "puji" },
+      "pihak": { en: "party / side", root: "pihak" },
+      "membuat": { en: "making / deciding", root: "buat" },
+      "keputusan": { en: "decision", root: "putus" },
+      "adil": { en: "fair / just", root: "adil" },
+      "langsung": { en: "at all / directly", root: "langsung" },
+      "berasa": { en: "feeling", root: "rasa" },
+      "penduduk": { en: "residents", root: "duduk" },
+      "blok": { en: "HDB residential block", root: "blok" },
+      "sudi": { en: "willing / pleased to", root: "sudi" },
+      "bergotong-royong": { en: "working together in mutual aid", root: "gotong" },
+      "membersihkan": { en: "cleaning up", root: "bersih" },
+      "balai": { en: "hall / centre", root: "balai" },
+      "komuniti": { en: "community", root: "komuniti" },
+      "sempena": { en: "in conjunction with", root: "sempena" },
+      "hari": { en: "day", root: "hari" },
+      "raya": { en: "Hari Raya celebration", root: "raya" },
+      "pulang": { en: "returning home", root: "pulang" },
+      "bercuti": { en: "vacationing / holidaying", root: "cuti" },
+      "lupa": { en: "forget", root: "lupa" },
+      "dodol": { en: "dodol (sweet treat)", root: "dodol" },
+      "kuih": { en: "cake / pastry", root: "kuih" },
+      "kapit": { en: "love letters wafer biscuit", root: "kapit" },
+      "sekeluarga": { en: "the entire family", root: "keluarga" },
+      "menasihati": { en: "advising", root: "nasihat" },
+      "pertikaian": { en: "dispute / quarrel", root: "tikai" },
+      "peribadi": { en: "personal / private", root: "peribadi" },
+      "orang": { en: "person / counter for people", root: "orang" },
+      "sahabat": { en: "friend / companion", root: "sahabat" },
+      "hujan": { en: "rain", root: "hujan" },
+      "lebat": { en: "heavy (rain)", root: "lebat" },
+      "turun": { en: "falling / coming down", root: "turun" },
+      "sukan": { en: "sports", root: "sukan" },
+      "penganjur": { en: "organizers", root: "anjur" },
+      "acara": { en: "event", root: "acara" },
+      "balapan": { en: "track / athletic race", root: "balap" },
+      "diteruskan": { en: "continued / sustained", root: "terus" },
+      "dewan": { en: "hall / auditorium", root: "dewan" },
+      "tertutup": { en: "indoor / enclosed", root: "tutup" },
+      "puan": { en: "Mrs. / Madam", root: "puan" },
+      "mendermakan": { en: "donating", root: "derma" },
+      "bekalan": { en: "supplies / provision", root: "bekal" },
+      "makanan": { en: "food", root: "makan" },
+      "segar": { en: "fresh", root: "segar" },
+      "warga": { en: "citizens / folk", root: "warga" },
+      "estet": { en: "housing estate", root: "estet" },
+      "perumahan": { en: "housing", root: "rumah" },
+      "peperiksaan": { en: "examination", root: "periksa" },
+      "akhir": { en: "final / end", root: "akhir" },
+      "tahun": { en: "year", root: "tahun" },
+      "bersikap": { en: "behaving / attitude", root: "sikap" },
+      "sekelasnya": { en: "his/her classmates", root: "kelas" },
+      "sanggup": { en: "willing to endure", root: "sanggup" },
+      "waktu": { en: "time", root: "waktu" },
+      "rehat": { en: "recess / break", root: "rehat" },
+      "selama": { en: "for the duration of", root: "lama" },
+      "bulan": { en: "month / moon", root: "bulan" },
+      "semata-mata": { en: "purely / solely", root: "mata" },
+      "membeli": { en: "to buy / purchase", root: "beli" },
+      "sepasang": { en: "a pair of", root: "pasang" },
+      "kasut": { en: "shoes", root: "kasut" },
+      "idaman": { en: "dream / desired", root: "idam" },
+      "mengingatkan": { en: "reminding", root: "ingat" },
+      "berbicara": { en: "conversing / speaking", root: "bicara" },
+      "jiran": { en: "neighbour", root: "jiran" },
+      "tetangga": { en: "neighbourhood", root: "tetangga" },
+      "timbul": { en: "arise / emerge", root: "timbul" },
+      "salah": { en: "wrong / mistaken", root: "salah" },
+      "faham": { en: "understand", root: "faham" },
+      "menyinggung": { en: "offending / hurting", root: "singgung" },
+      "perasaan": { en: "feelings", root: "rasa" },
+      "kumpulan": { en: "group / team", root: "kumpul" },
+      "projek": { en: "project", root: "projek" },
+      "sains": { en: "science", root: "sains" },
+      "mengambil": { en: "taking / adopting", root: "ambil" },
+      "memuaskan": { en: "satisfying", root: "puas" },
+      "hati": { en: "heart / mind", root: "hati" },
+      "berbeza": { en: "differing / different", root: "beza" },
+      "pendapat": { en: "opinion / viewpoint", root: "dapat" },
+      "berkali-kali": { en: "repeatedly / many times", root: "kali" },
+      "ditegur": { en: "advised / admonished", root: "tegur" },
+      "abangnya": { en: "his/her elder brother", root: "abang" },
+      "memakai": { en: "wearing / putting on", root: "pakai" },
+      "memakainya": { en: "wearing it", root: "pakai" },
+      "topi": { en: "hat", root: "topi" },
+      "keledar": { en: "safety / helmet", root: "keledar" },
+      "menunggang": { en: "riding", root: "tunggang" },
+      "basikal": { en: "bicycle", root: "basikal" },
+      "tetap": { en: "remains / persistently", root: "tetap" },
+      "enggan": { en: "reluctant / refuses", root: "enggan" },
+      "selesai": { en: "finished / concluded", root: "selesai" },
+      "menggunakan": { en: "using / utilizing", root: "guna" },
+      "makmal": { en: "laboratory", root: "makmal" },
+      "begitu": { en: "just like that / so", root: "begitu" },
+      "membantu": { en: "helping", root: "bantu" },
+      "mengemas": { en: "tidying / packing up", root: "kemas" },
+      "tabung": { en: "tube / container", root: "tabung" },
+      "uji": { en: "test / trial", root: "uji" },
+      "menyerahkan": { en: "handing over", root: "serah" },
+      "dompet": { en: "wallet", root: "dompet" },
+      "berisi": { en: "filled with", root: "isi" },
+      "wang": { en: "money", root: "wang" },
+      "tunai": { en: "cash", root: "tunai" },
+      "dijumpainya": { en: "found by him/her", root: "jumpa" },
+      "kantin": { en: "canteen", root: "kantin" },
+      "bertugas": { en: "on duty", root: "tugas" },
+      "menamatkan": { en: "completing / graduating", root: "tamat" },
+      "pengajian": { en: "studies", root: "aji" },
+      "kolej": { en: "college", root: "kolej" },
+      "berhijrah": { en: "migrated", root: "hijrah" },
+      "negara": { en: "country / nation", root: "negara" },
+      "jurutera": { en: "engineer", root: "jurutera" },
+      "aeroangkasa": { en: "aerospace", root: "angkasa" },
+      "pemuda": { en: "young man / youth", root: "muda" },
+      "berlagak": { en: "acting / putting on airs", root: "lagak" },
+      "dikesali": { en: "regrettable", root: "sesal" },
+      "memotong": { en: "cutting the line / overtaking", root: "potong" },
+      "barisan": { en: "queue / line", root: "baris" },
+      "stesen": { en: "station", root: "stesen" },
+      "segan": { en: "shy / bashful", root: "segan" },
+      "silu": { en: "embarrassed", root: "silu" },
+      "doktor": { en: "doctor", root: "doktor" },
+      "terkenal": { en: "famous / renowned", root: "kenal" },
+      "sifat": { en: "character trait / quality", root: "sifat" },
+      "menawarkan": { en: "offering", root: "tawar" },
+      "rawatan": { en: "medical treatment", root: "rawat" },
+      "percuma": { en: "free of charge", root: "cuma" },
+      "pesakit": { en: "patient", root: "sakit" },
+      "berkemampuan": { en: "financially capable", root: "mampu" },
+      "kliniknya": { en: "his/her clinic", root: "klinik" },
+      "kaunseling": { en: "counseling", root: "kaunseling" },
+      "bertindak": { en: "acting / serving as", root: "tindak" },
+      "menyelesaikan": { en: "resolving / settling", root: "selesai" },
+      "perselisihan": { en: "disagreement / conflict", root: "selisih" },
+      "bilik": { en: "room", root: "bilik" },
+      "disukai": { en: "liked / well-loved", root: "suka" },
+      "kelab": { en: "club / society", root: "kelab" },
+      "pidato": { en: "public speaking / oratory", root: "pidato" },
+      "seorang": { en: "a person", root: "orang" },
+      "mesra": { en: "warm / cordial", root: "mesra" },
+      "menegur": { en: "greeting warmly / chiding", root: "tegur" },
+      "serbaguna": { en: "multi-purpose", root: "guna" },
+      "disuruh": { en: "told / ordered", root: "suruh" },
+      "perhimpunan": { en: "assembly", root: "himpun" },
+      "pagi": { en: "morning", root: "pagi" },
+      "menguasai": { en: "mastering", root: "kuasa" },
+      "rumus": { en: "formula", root: "rumus" },
+      "minit": { en: "minutes", root: "minit" },
+      "diterangkan": { en: "explained", root: "terang" },
+      "praktikum": { en: "trainee / practicum", root: "praktikum" },
+      "kembali": { en: "returning", root: "kembali" },
+      "institut": { en: "institute", root: "institut" },
+      "pendidikan": { en: "education", root: "didik" },
+      "nasional": { en: "national", root: "nasional" },
+      "cemerlang": { en: "excellent / star class", root: "cemerlang" },
+      "menghadiahkannya": { en: "presenting him/her with a gift", root: "hadiah" },
+      "bingkai": { en: "frame", root: "bingkai" },
+      "foto": { en: "photo", root: "foto" },
+      "berkongsi": { en: "sharing", root: "kongsi" },
+      "meja": { en: "table / desk", root: "meja" },
+      "belajar": { en: "studying / learning", root: "ajar" },
+      "perpustakaan": { en: "library", root: "pustaka" },
+      "mengamalkan": { en: "practicing", root: "amal" },
+      "berdua": { en: "both of them", root: "dua" },
+      "menelaah": { en: "revising / studying", root: "telaah" },
+      "selesa": { en: "comfortable", root: "selesa" },
+      "adiknya": { en: "his/her younger sibling", root: "adik" },
+      "berselisih": { en: "disagreeing / quarreling", root: "selisih" },
+      "pembahagian": { en: "division / distribution", root: "bahagi" },
+      "tugas": { en: "chore / task", root: "tugas" },
+      "berbaik": { en: "making up / reconciling", root: "baik" },
+      "semula": { en: "again / anew", root: "mula" },
+      "jam": { en: "hour / clock", root: "jam" },
+      "persaudaraan": { en: "brotherhood / kinship", root: "saudara" },
+      "bersaudara": { en: "siblings / related by blood", root: "saudara" },
+      "kejiranan": { en: "neighbourhood", root: "jiran" },
+      "hidup": { en: "live / living", root: "hidup" },
+      "harmoni": { en: "harmonious", root: "harmoni" },
+      "menjayakan": { en: "making successful", root: "jaya" },
+      "kempen": { en: "campaign", root: "kempen" },
+      "kitar": { en: "cycle / recycle", root: "kitar" },
+      "zaman": { en: "era / age", root: "zaman" },
+      "tadika": { en: "kindergarten", root: "tadika" },
+      "persahabatan": { en: "friendship", root: "sahabat" },
+      "terputus": { en: "broken / severed", root: "putus" },
+      "hubungan": { en: "relationship", root: "hubung" },
+      "silaturahim": { en: "kinship / friendly ties", root: "silaturahim" },
+      "sepupu": { en: "cousin", root: "sepupu" },
+      "akrab": { en: "intimate / close", root: "akrab" },
+      "tolong-menolong": { en: "helping one another", root: "tolong" },
+      "degil": { en: "stubborn", root: "degil" },
+      "berubah": { en: "changing", root: "ubah" },
+      "sepatah": { en: "a single word", root: "patah" },
+      "kata-kata": { en: "spoken words", root: "kata" },
+      "diendahkannya": { en: "heeded by him/her", root: "endah" },
+      "tindakan": { en: "action / deed", root: "tindak" },
+      "cuba": { en: "trying / attempting", root: "cuba" },
+      "membaiki": { en: "repairing / fixing", root: "baik" },
+      "komputer": { en: "computer", root: "komputer" },
+      "riba": { en: "lap / laptop", root: "riba" },
+      "kakaknya": { en: "his/her elder sister", root: "kakak" },
+      "pengetahuan": { en: "knowledge", root: "tahu" },
+      "teknikal": { en: "technical", root: "teknikal" },
+      "peranti": { en: "device", root: "peranti" },
+      "dihidupkan": { en: "powered on", root: "hidup" },
+      "memandu": { en: "driving", root: "pandu" },
+      "teksi": { en: "taxi", root: "teksi" },
+      "lewat": { en: "late", root: "lewat" },
+      "malam": { en: "night", root: "malam" },
+      "menyara": { en: "supporting / financing", root: "sara" },
+      "menara": { en: "tower / university", root: "menara" },
+      "gading": { en: "ivory / ivory tower", root: "gading" },
+      "bomba": { en: "firefighters", root: "bomba" },
+      "menunjukkan": { en: "demonstrating / displaying", root: "tunjuk" },
+      "semangat": { en: "spirit / courage", root: "semangat" },
+      "meredah": { en: "braving / traversing", root: "redah" },
+      "asap": { en: "smoke", root: "asap" },
+      "tebal": { en: "thick", root: "tebal" },
+      "menyelamatkan": { en: "saving / rescuing", root: "selamat" },
+      "kebakaran": { en: "fire / blaze", root: "bakar" },
+      "flat": { en: "HDB apartment / flat", root: "flat" },
+      "bersuara": { en: "voicing / speaking out", root: "suara" },
+      "rupa-rupanya": { en: "as it turns out / apparently", root: "rupa" },
+      "berjaya": { en: "succeeded", root: "jaya" },
+      "memprogramkan": { en: "programming / coding", root: "program" },
+      "aplikasi": { en: "application / app", root: "aplikasi" },
+      "robotik": { en: "robotics", root: "robot" },
+      "canggih": { en: "sophisticated / advanced", root: "canggih" },
+      "berbincang": { en: "discussing", root: "bincang" },
+      "hampir": { en: "almost / nearly", root: "hampir" },
+      "sejam": { en: "one hour", root: "jam" },
+      "ahli": { en: "member", root: "ahli" },
+      "jawatankuasa": { en: "committee", root: "jawatankuasa" },
+      "perkhemahan": { en: "camp / camping", root: "khemah" },
+      "mencapai": { en: "reaching / achieving", root: "capai" },
+      "tarikh": { en: "date", root: "tarikh" },
+      "tapak": { en: "site / grounds", root: "tapak" },
+      "aktiviti": { en: "activity", root: "aktiviti" },
+      "menerima": { en: "accepting / receiving", root: "terima" },
+      "teguran": { en: "advice / feedback", root: "tegur" },
+      "membina": { en: "constructive", root: "bina" },
+      "berjanji": { en: "promising", root: "janji" },
+      "memperbaik": { en: "improving", root: "baik" },
+      "mutu": { en: "quality", root: "mutu" },
+      "karangannya": { en: "his/her essay", root: "karang" },
+      "undang-undang": { en: "laws / regulations", root: "undang" },
+      "tegas": { en: "strict / firm", root: "tegas" },
+      "bertolak": { en: "tolerate", root: "tolak" },
+      "ansur": { en: "give-and-take", root: "ansur" },
+      "pegawai": { en: "officer / official", root: "pegawai" },
+      "disyaki": { en: "suspected", root: "syak" },
+      "terlibat": { en: "involved", root: "libat" },
+      "amalan": { en: "practice", root: "amal" },
+      "peserta": { en: "participants", root: "serta" },
+      "olimpiad": { en: "olympiad", root: "olimpiad" },
+      "matematik": { en: "mathematics", root: "matematik" },
+      "terpaksa": { en: "forced to / compelled", root: "paksa" },
+      "soalan": { en: "question / problem", root: "soal" },
+      "geometri": { en: "geometry", root: "geometri" },
+      "bertaraf": { en: "of status / caliber", root: "taraf" },
+      "antarabangsa": { en: "international", root: "bangsa" },
+      "mula": { en: "began / started", root: "mula" },
+      "mendidik": { en: "educating", root: "didik" },
+      "pemuliharaan": { en: "conservation", root: "pulihara" },
+      "alam": { en: "nature / world", root: "alam" },
+      "sekitar": { en: "surroundings / environment", root: "kitar" },
+      "menerusi": { en: "through / via", root: "terus" },
+      "kebun": { en: "garden / plot", root: "kebun" },
+      "hidroponik": { en: "hydroponic", root: "hidroponik" },
+      "bumbung": { en: "roof", root: "bumbung" },
+      "pengakap": { en: "scout", root: "pengakap" },
+      "kanun": { en: "senior scout", root: "kanun" },
+      "mencipta": { en: "inventing / creating", root: "cipta" },
+      "penapis": { en: "filter", root: "tapis" },
+      "air": { en: "water", root: "air" },
+      "bersih": { en: "clean", root: "bersih" },
+      "pasir": { en: "sand", root: "pasir" },
+      "arang": { en: "charcoal", root: "arang" },
+      "kecemasan": { en: "emergency", root: "cemas" },
+      "hutan": { en: "forest / jungle", root: "hutan" },
+      "ragbi": { en: "rugby", root: "ragbi" },
+      "menjalani": { en: "undergoing", root: "jalan" },
+      "latihan": { en: "training / practice", root: "latih" },
+      "fizikal": { en: "physical", root: "fizikal" },
+      "intensif": { en: "intensive", root: "intensif" },
+      "mempertahankan": { en: "defending", root: "tahan" },
+      "kejuaraan": { en: "championship title", root: "johan" },
+      "kebangsaan": { en: "national", root: "bangsa" },
+      "bantuan": { en: "aid / assistance", root: "bantu" },
+      "kewangan": { en: "financial", root: "wang" },
+      "dihulurkan": { en: "extended / contributed", root: "hulur" },
+      "encik": { en: "Mr.", root: "encik" },
+      "kemalangan": { en: "accident", root: "malang" },
+      "diberikan": { en: "given", root: "beri" },
+      "penuh": { en: "full / complete", root: "penuh" },
+      "mengharapkan": { en: "expecting / hoping for", root: "harap" },
+      "sebarang": { en: "any / whatever", root: "barang" },
+      "ganjaran": { en: "reward / compensation", root: "ganjar" },
+      "bertengkar": { en: "quarreling / squabbling", root: "tengkar" },
+      "kawalan": { en: "control (remote)", root: "kawal" },
+      "televisyen": { en: "television", root: "televisyen" },
+      "menyayangi": { en: "loving / cherishing", root: "sayang" },
+      "disampaikan": { en: "delivered / conveyed", root: "sampai" },
+      "ustaz": { en: "religious teacher", root: "ustaz" },
+      "tazkirah": { en: "motivational talk", root: "tazkirah" },
+      "mudah": { en: "easy", root: "mudah" },
+      "difahami": { en: "understood", root: "faham" },
+      "diterima": { en: "accepted", root: "terima" },
+      "sesekali": { en: "ever / at any time", root: "kali" },
+      "bersusah": { en: "toiling / taking trouble", root: "susah" },
+      "payah": { en: "hard / difficult", root: "payah" },
+      "membimbing": { en: "guiding / tutoring", root: "bimbing" },
+      "mengenal": { en: "recognizing / learning", root: "kenal" },
+      "huruf": { en: "alphabet / letters", root: "huruf" },
+      "membaca": { en: "reading", root: "baca" },
+      "digalakkan": { en: "encouraged", root: "galak" },
+      "akhbar": { en: "newspaper", root: "akhbar" },
+      "melayari": { en: "browsing / surfing", root: "layar" },
+      "ensiklopedia": { en: "encyclopedia", root: "ensiklopedia" },
+      "era": { en: "era / age", root: "era" },
+      "digital": { en: "digital", root: "digital" },
+      "pelayan": { en: "waiter / server", root: "layan" },
+      "restoran": { en: "restaurant", root: "restoran" },
+      "nasi": { en: "rice", root: "nasi" },
+      "bergerak": { en: "moving", root: "gerak" },
+      "pantas": { en: "swift / fast", root: "pantas" },
+      "melayani": { en: "serving / tending to", root: "layan" },
+      "pelanggan": { en: "customers / patrons", root: "langgan" },
+      "berpusu-pusu": { en: "thronging / crowding in", root: "pusu" },
+      "tiba": { en: "arriving", root: "tiba" },
+      "pameran": { en: "exhibition / fair", root: "pamer" },
+      "bekerjasama": { en: "cooperating / working together", root: "sama" },
+      "menyusun": { en: "arranging / organizing", root: "susun" },
+      "radas": { en: "apparatus / lab equipment", root: "radas" },
+      "kejayaan": { en: "success", root: "jaya" },
+      "bersama": { en: "together / mutual", root: "sama" },
+      "mengalami": { en: "experiencing / suffering", root: "alam" },
+      "kecederaan": { en: "injury", root: "cedera" },
+      "kaki": { en: "leg / foot", root: "kaki" },
+      "fisioterapi": { en: "physiotherapy", root: "fisioterapi" },
+      "berbulan-bulan": { en: "for months on end", root: "bulan" },
+      "atlet": { en: "athlete", root: "atlet" },
+      "tabah": { en: "resilient / patient", root: "tabah" },
+      "kejujuran": { en: "honesty / integrity", root: "jujur" },
+      "bendahari": { en: "treasurer", root: "bendahari" },
+      "persatuan": { en: "society / association", root: "satu" },
+      "terbukti": { en: "proven", root: "bukti" },
+      "akaun": { en: "account", root: "akaun" },
+      "diauditnya": { en: "audited by him/her", root: "audit" },
+      "berkeadaan": { en: "in a state of", root: "keadaan" },
+      "teratur": { en: "orderly / well-kept", root: "atur" },
+      "telus": { en: "transparent", root: "telus" },
+      "merungkai": { en: "unraveling / solving", root: "ungkai" },
+      "teka-teki": { en: "puzzle / riddle", root: "teka" },
+      "pemikiran": { en: "thinking / reasoning", root: "fikir" },
+      "logik": { en: "logic", root: "logik" },
+      "catur": { en: "chess", root: "catur" },
+      "usia": { en: "age", root: "usia" },
+      "usianya": { en: "his/her age", root: "usia" },
+      "mencecah": { en: "reaching / touching", root: "cecah" },
+      "mengingati": { en: "remembering / recalling", root: "ingat" },
+      "nama": { en: "name", root: "nama" },
+      "cucu": { en: "grandchild", root: "cucu" },
+      "cucunya": { en: "his/her grandchildren", root: "cucu" },
+      "tepat": { en: "exact / precise", root: "tepat" },
+      "adat": { en: "custom / tradition", root: "adat" },
+      "melayu": { en: "Malay", root: "melayu" },
+      "mengajar": { en: "teaching", root: "ajar" },
+      "bertandang": { en: "visiting", root: "tandang" },
+      "menziarahi": { en: "visiting (the sick)", root: "ziarah" },
+      "hospital": { en: "hospital", root: "hospital" },
+      "menyambut": { en: "welcoming / greeting", root: "sambut" },
+      "kedatangan": { en: "arrival", root: "datang" },
+      "terbuka": { en: "open (open house)", root: "buka" },
+      "kapten": { en: "captain", root: "kapten" },
+      "merupakan": { en: "is / represents", root: "rupa" },
+      "menaikkan": { en: "boosting / lifting", root: "naik" },
+      "ketinggalan": { en: "trailing / left behind", root: "tinggal" },
+      "jaringan": { en: "scoring / net", root: "jaring" },
+      "gol": { en: "goal", root: "gol" }
+    };
+
+    /* Stemmer helper function */
+    function findWordMeaning(rawWord) {
+      const clean = rawWord.toLowerCase().replace(/[^a-zA-Z0-9'-]/g, '').trim();
+      if (!clean) return null;
+
+      if (VOCAB_DICTIONARY[clean]) {
+        return { ...VOCAB_DICTIONARY[clean], matchedWord: clean };
+      }
+
+      if (clean.endsWith('nya') && clean.length > 5) {
+        const base = clean.slice(0, -3);
+        if (VOCAB_DICTIONARY[base]) {
+          return {
+            en: `${VOCAB_DICTIONARY[base].en} (his / her / its / their)`,
+            root: VOCAB_DICTIONARY[base].root || base,
+            matchedWord: base
+          };
+        }
+      }
+
+      if (clean.endsWith('lah') || clean.endsWith('kah') || clean.endsWith('pun')) {
+        const base = clean.slice(0, -3);
+        if (VOCAB_DICTIONARY[base]) {
+          return { ...VOCAB_DICTIONARY[base], matchedWord: base };
+        }
+      }
+
+      const stems = [];
+      if (clean.endsWith('kan') && clean.length > 5) stems.push(clean.slice(0, -3));
+      if (clean.endsWith('an') && clean.length > 4) stems.push(clean.slice(0, -2));
+      if (clean.endsWith('i') && clean.length > 4) stems.push(clean.slice(0, -1));
+
+      const prefixes = ['memper', 'meng', 'meny', 'mem', 'men', 'me', 'ber', 'ter', 'di', 'peng', 'peny', 'pem', 'pen', 'pe', 'ke', 'se'];
+      for (const p of prefixes) {
+        if (clean.startsWith(p) && clean.length > p.length + 2) {
+          const stemCandidate = clean.slice(p.length);
+          stems.push(stemCandidate);
+          if (p === 'meng') stems.push('k' + stemCandidate);
+          if (p === 'mem') stems.push('p' + stemCandidate);
+          if (p === 'men') stems.push('t' + stemCandidate);
+          if (p === 'meny') stems.push('s' + stemCandidate);
+        }
+      }
+
+      for (const stem of stems) {
+        if (VOCAB_DICTIONARY[stem]) {
+          return {
+            en: VOCAB_DICTIONARY[stem].en,
+            root: VOCAB_DICTIONARY[stem].root || stem,
+            matchedWord: stem
+          };
+        }
+      }
+
+      return null;
+    }
+
+    /* ==========================================================================
+       CATEGORY 1: DARJAH 3 & 4 (STRICT APPROVED 30 ITEMS)
+       ========================================================================== */
+    const APPROVED_P3P4 = [
+      {
+        id: 1,
+        idiom: "ada akal",
+        meaning: "memiliki idea",
+        meaningEn: "having an idea / intelligent solution",
+        category: "p3p4",
+        scenario: "Apabila robot mainan mereka terhenti di tengah padang sekolah, Danish ________ menggantikan bateri simpanan dengan segera.",
+        scenarioEn: "When their toy robot halted in the middle of the school field, Danish had an idea to replace the spare battery immediately.",
+        clue: "Mempunyai akal fikiran atau idea bernas untuk mengatasi masalah."
+      },
+      {
+        id: 2,
+        idiom: "ada bakat",
+        meaning: "berkebolehan, berkeupayaan",
+        meaningEn: "talented / possessing natural aptitude",
+        category: "p3p4",
+        scenario: "Cikgu Farah mendapati bahawa Alya sungguh ________ dalam seni lukis kerana lukisan pemandangan ciptaannya memenangi pingat emas.",
+        scenarioEn: "Teacher Farah discovered that Alya is truly talented in art because her landscape drawing won a gold medal.",
+        clue: "Mempunyai kebolehan semula jadi dalam sesuatu bidang."
+      },
+      {
+        id: 3,
+        idiom: "ada hati",
+        meaning: "ada kemahuan atau keinginan atau cita-cita untuk melakukan atau memiliki sesuatu",
+        meaningEn: "having ambition, desire or aspiration to achieve something",
+        category: "p3p4",
+        scenario: "Walaupun badannya kecil dan baru di Darjah Tiga, Luqman ________ hendak mewakili sekolahnya dalam kejohanan sepak takraw zon timur.",
+        scenarioEn: "Although small in stature and only in Primary Three, Luqman has the ambition to represent his school in the zonal sepak takraw tournament.",
+        clue: "Mempunyai keinginan tinggi atau cita-cita untuk mencapai sesuatu."
+      },
+      {
+        id: 4,
+        idiom: "ada jalan",
+        meaning: "mempunyai cara untuk melakukan sesuatu",
+        meaningEn: "having a way or method to accomplish something",
+        category: "p3p4",
+        scenario: "Ketua darjah menenangkan rakan-rakannya dan menyatakan pasti ________ untuk mengumpul dana kebajikan bagi mangsa banjir itu.",
+        scenarioEn: "The class monitor reassured his classmates and said there is surely a way to raise welfare funds for the flood victims.",
+        clue: "Mempunyai kaedah atau jalan keluar untuk menjayakan sesuatu rancangan."
+      },
+      {
+        id: 5,
+        idiom: "ambil berat",
+        meaning: "memberikan perhatian atau menumpukan perhatian dengan sepenuh hati / mengambil tahu tentang sesuatu",
+        meaningEn: "showing deep care, concern and paying attention",
+        category: "p3p4",
+        scenario: "Ibu bapa Imran sentiasa ________ tentang pemakanan sihat anak-anak dengan memastikan mereka membawa buah ke sekolah.",
+        scenarioEn: "Imran's parents always care attentively about their children's nutrition by ensuring they bring fruits to school.",
+        clue: "Memberikan perhatian yang mendalam terhadap sesuatu perkara atau seseorang."
+      },
+      {
+        id: 6,
+        idiom: "ambil hati",
+        meaning: "berasa kecewa atau tersinggung kerana kelakuan atau perbuatan seseorang",
+        meaningEn: "feeling offended, hurt or upset by someone's behavior",
+        category: "p3p4",
+        scenario: "Setelah pasukannya tewas dalam pusingan awal pertandingan debat, Aidil terus ________ dan tidak mahu hadir ke sesi perbincangan bedah siasat.",
+        scenarioEn: "After his team lost in the preliminary round of the debate contest, Aidil was deeply offended and refused to attend the review session.",
+        clue: "Berasa kecil hati atau tersinggung akibat perlakuan orang lain."
+      },
+      {
+        id: 7,
+        idiom: "anak emas",
+        meaning: "orang yang sangat disayangi",
+        meaningEn: "darling / favorite person who is cherished deeply",
+        category: "p3p4",
+        scenario: "Sikapnya yang sopan dan selalu menolong di kedai runcit menjadikan Haziq ________ kepada datuk dan neneknya.",
+        scenarioEn: "His polite manner and constant assistance at the provision shop made Haziq the darling of his grandparents.",
+        clue: "Orang yang amat dikasihi dan diutamakan oleh keluarga atau guru."
+      },
+      {
+        id: 8,
+        idiom: "baik budi",
+        meaning: "berperangai mulia dan mempunyai peribadi yang baik",
+        meaningEn: "kind-hearted, noble and possesses good character",
+        category: "p3p4",
+        scenario: "Pekedai buku yang ________ itu sering memberikan diskaun alat tulis kepada murid-murid daripada keluarga yang memerlukan.",
+        scenarioEn: "The kind-hearted bookstore owner often offers stationery discounts to students from needy families.",
+        clue: "Sifat peribadi yang terpuji, berbudi pekerti dan mulia."
+      },
+      {
+        id: 9,
+        idiom: "berat sebelah",
+        meaning: "tidak adil / menyebelahi satu pihak",
+        meaningEn: "biased / showing unfair partiality towards one party",
+        category: "p3p4",
+        scenario: "Pengadil perlawanan hoki itu dipuji semua pihak kerana membuat keputusan yang adil dan langsung tidak ________.",
+        scenarioEn: "The referee of the hockey match was praised by all parties for making fair decisions without being biased at all.",
+        clue: "Sikap tidak adil kerana memihak kepada satu kumpulan sahaja."
+      },
+      {
+        id: 10,
+        idiom: "besar hati",
+        meaning: "perasaan bangga atau gembira terhadap sesuatu pemberian atau pertolongan",
+        meaningEn: "feeling proud, honored or glad for a gift or assistance received",
+        category: "p3p4",
+        scenario: "Pak Cik Rahim berasa amat ________ apabila penduduk blok sudi bergotong-royong membersihkan balai komuniti sempena Hari Raya.",
+        scenarioEn: "Uncle Rahim felt deeply honored and overjoyed when block residents volunteered to clean up the community hall for Hari Raya.",
+        clue: "Perasaan gembira dan bangga atas kebaikan atau pertolongan orang."
+      },
+      {
+        id: 11,
+        idiom: "buah tangan",
+        meaning: "barang yang dibawa sebagai hadiah",
+        meaningEn: "gifts / souvenirs brought when visiting someone",
+        category: "p3p4",
+        scenario: "Setiap kali pulang bercuti dari Melaka, Mak Cik Siti tidak pernah lupa membawa dodol dan kuih kapit sebagai ________ untuk kami sekeluarga.",
+        scenarioEn: "Whenever returning from a holiday in Melaka, Aunt Siti never forgets to bring dodol and love letters as gifts for our family.",
+        clue: "Hadiah atau ole-ole yang dibawa ketika menziarahi orang."
+      },
+      {
+        id: 12,
+        idiom: "campur tangan",
+        meaning: "masuk campur dalam sesuatu urusan",
+        meaningEn: "interfering / meddling in someone else's affairs",
+        category: "p3p4",
+        scenario: "Cikgu Halimah menasihati muridnya agar jangan ________ dalam pertikaian peribadi antara dua orang sahabat itu.",
+        scenarioEn: "Teacher Halimah advised her students not to interfere in the personal disagreement between the two friends.",
+        clue: "Menyibuk atau melibatkan diri dalam hal peribadi orang lain."
+      },
+      {
+        id: 13,
+        idiom: "cari jalan",
+        meaning: "berikhtiar mengatasi masalah ataupun mencari peluang meneruskan sesuatu yang dirancangkan",
+        meaningEn: "finding a solution or striving earnestly to overcome an obstacle",
+        category: "p3p4",
+        scenario: "Walaupun hujan lebat turun semasa hari sukan, penganjur tetap ________ agar acara balapan dapat diteruskan di dewan tertutup.",
+        scenarioEn: "Even though heavy rain poured on sports day, the organizers strived to find a way so track events could proceed indoors.",
+        clue: "Berusaha sedaya upaya mencari penyelesaian masalah."
+      },
+      {
+        id: 14,
+        idiom: "hati emas",
+        meaning: "sangat baik hati",
+        meaningEn: "possessing a heart of gold, remarkably kind and generous",
+        category: "p3p4",
+        scenario: "Puan Siti mempunyai ________ kerana selalu mendermakan bekalan makanan segar kepada warga emas di estet perumahan Clementi.",
+        scenarioEn: "Madam Siti possesses a heart of gold because she regularly donates fresh groceries to seniors in the Clementi housing estate.",
+        clue: "Sangat pemurah, berhati murni dan ikhlas menolong orang."
+      },
+      {
+        id: 15,
+        idiom: "hidung tinggi",
+        meaning: "sombong",
+        meaningEn: "arrogant / proud / snobbish",
+        category: "p3p4",
+        scenario: "Walaupun mendapat markah tertinggi dalam peperiksaan akhir tahun, Danial tidak bersikap ________ terhadap rakan sekelasnya.",
+        scenarioEn: "Despite attaining top marks in the year-end examination, Danial is never arrogant towards his classmates.",
+        clue: "Sikap angkuh atau sombong yang suka meninggi diri."
+      },
+      {
+        id: 16,
+        idiom: "ikat perut",
+        meaning: "lokek atau kedekut / mengurangkan makan kerana hendak berjimat",
+        meaningEn: "scrimping on food / tightening belt to save money",
+        category: "p3p4",
+        scenario: "Faizal sanggup ________ pada waktu rehat selama dua bulan semata-mata untuk membeli sepasang kasut sukan idaman.",
+        scenarioEn: "Faizal was willing to tighten his belt during recess for two months solely to purchase his dream pair of sports shoes.",
+        clue: "Menahan lapar atau mengurangkan perbelanjaan makanan demi berjimat."
+      },
+      {
+        id: 17,
+        idiom: "jaga mulut",
+        meaning: "hati-hati apabila bercakap",
+        meaningEn: "minding one's words / speaking with caution and tact",
+        category: "p3p4",
+        scenario: "Ibu sering mengingatkan kami supaya sentiasa ________ apabila berbicara dengan jiran tetangga agar tidak timbul salah faham.",
+        scenarioEn: "Mother constantly reminds us to always mind our words when talking to neighbors to prevent misunderstandings.",
+        clue: "Berhati-hati dalam pertuturan supaya tidak menyakiti hati orang."
+      },
+      {
+        id: 18,
+        idiom: "jalan tengah",
+        meaning: "tidak berat sebelah atau tidak memihak kepada sesiapa",
+        meaningEn: "middle ground / fair compromise that favors neither side",
+        category: "p3p4",
+        scenario: "Kumpulan projek sains mengambil ________ yang memuaskan hati kedua-dua pihak yang berbeza pendapat.",
+        scenarioEn: "The science project group adopted a middle ground that satisfied both sides who had conflicting opinions.",
+        clue: "Keputusan tolak ansur yang adil dan tidak memihak mana-mana pihak."
+      },
+      {
+        id: 19,
+        idiom: "keras hati",
+        meaning: "sangat degil",
+        meaningEn: "stubborn / obstinate / rigid",
+        category: "p3p4",
+        scenario: "Walaupun berkali-kali ditegur oleh abangnya, budak yang ________ itu tetap enggan memakai topi keledar semasa menunggang basikal.",
+        scenarioEn: "Although advised repeatedly by his older brother, that stubborn boy stubbornly refused to wear a helmet while cycling.",
+        clue: "Sangat degil dan enggan mendengar nasihat orang lain."
+      },
+      {
+        id: 20,
+        idiom: "lepas tangan",
+        meaning: "tidak mahu mengambil tahu / tidak mahu bertanggungjawab dalam sesuatu perkara",
+        meaningEn: "washing hands off responsibility / neglecting duty",
+        category: "p3p4",
+        scenario: "Sarah tidak ________ begitu sahaja selepas selesai menggunakan makmal, malah dia membantu mengemas tabung uji.",
+        scenarioEn: "Sarah did not simply wash her hands of responsibility after using the lab; instead, she helped tidy up the test tubes.",
+        clue: "Enggan memikul tanggungjawab atau meninggalkan tugas tanpa peduli."
+      },
+      {
+        id: 21,
+        idiom: "lurus akal",
+        meaning: "jujur",
+        meaningEn: "honest / upright / of high integrity",
+        category: "p3p4",
+        scenario: "Adam yang ________ itu segera menyerahkan dompet berisi wang tunai yang dijumpainya di kantin kepada guru bertugas.",
+        scenarioEn: "The honest Adam immediately handed the wallet full of cash he found at the canteen over to the teacher on duty.",
+        clue: "Sikap jujur, amanah dan tidak berbohong."
+      },
+      {
+        id: 22,
+        idiom: "membawa nasib",
+        meaning: "mencari penghidupan di tempat lain",
+        meaningEn: "seeking one's fortune or livelihood in another place",
+        category: "p3p4",
+        scenario: "Selepas menamatkan pengajian di kolej, abang Rayyan berhijrah ke luar negara untuk ________ sebagai jurutera aeroangkasa.",
+        scenarioEn: "After completing his studies at college, Rayyan's brother migrated abroad to seek his fortune as an aerospace engineer.",
+        clue: "Merantau atau berpindah ke tempat lain untuk mencari rezeki."
+      },
+      {
+        id: 23,
+        idiom: "muka tembok",
+        meaning: "tidak tahu malu",
+        meaningEn: "shameless / thick-skinned",
+        category: "p3p4",
+        scenario: "Sikap pemuda yang ________ itu amat dikesali kerana dia selamba memotong barisan di stesen MRT tanpa rasa segan silu.",
+        scenarioEn: "The brazen youth's shameless attitude was regrettable as he cut the queue at the MRT station without any embarrassment.",
+        clue: "Orang yang tidak berasa malu walaupun melakukan perbuatan tidak sopan."
+      },
+      {
+        id: 24,
+        idiom: "murah hati",
+        meaning: "suka memberikan bantuan",
+        meaningEn: "generous / charitable / benevolent",
+        category: "p3p4",
+        scenario: "Dr. Tan terkenal dengan sifat ________ kerana selalu menawarkan rawatan percuma kepada pesakit yang kurang berkemampuan di kliniknya.",
+        scenarioEn: "Dr. Tan is renowned for being generous as he often offers free medical consultations to needy patients at his clinic.",
+        clue: "Suka bersedekah, memberi derma dan ikhlas menolong orang susah."
+      },
+      {
+        id: 25,
+        idiom: "orang tengah",
+        meaning: "pendamai antara dua pihak",
+        meaningEn: "mediator / neutral peacemaker between conflicting parties",
+        category: "p3p4",
+        scenario: "Guru kaunseling bertindak sebagai ________ untuk menyelesaikan perselisihan faham antara dua murid di bilik darjah itu.",
+        scenarioEn: "The school counselor acted as a neutral mediator to resolve the disagreement between the two students in the classroom.",
+        clue: "Pihak berkecuali yang mendamaikan dua orang atau pihak yang berselisih."
+      },
+      {
+        id: 26,
+        idiom: "ringan mulut",
+        meaning: "peramah / mudah menyatakan pendapat",
+        meaningEn: "friendly, approachable, and vocal in sharing opinions",
+        category: "p3p4",
+        scenario: "Nurul sangat disukai dalam kelab pidato kerana dia seorang yang ________ dan mesra menegur sesiapa sahaja.",
+        scenarioEn: "Nurul is well-liked in the public speaking club because she is friendly, approachable and warmly greets everyone.",
+        clue: "Peramah, suka bertegur sapa dan mudah meluahkan pandangan."
+      },
+      {
+        id: 27,
+        idiom: "ringan tulang",
+        meaning: "rajin bekerja",
+        meaningEn: "hardworking, diligent, and helpful",
+        category: "p3p4",
+        scenario: "Syafiq yang ________ itu segera menyusun kerusi di dewan serbaguna tanpa disuruh selepas perhimpunan pagi tamat.",
+        scenarioEn: "The hardworking Syafiq immediately arranged the chairs in the multi-purpose hall without being asked once assembly ended.",
+        clue: "Rajin menolong dan pantas membuat kerja kebajikan."
+      },
+      {
+        id: 28,
+        idiom: "tajam akal",
+        meaning: "cepat menerima pelajaran",
+        meaningEn: "quick-witted / sharp in learning and understanding",
+        category: "p3p4",
+        scenario: "Aiman yang ________ itu dapat menguasai rumus sains baharu hanya dalam beberapa minit selepas diterangkan oleh gurunya.",
+        scenarioEn: "The quick-witted Aiman was able to master the new science formula within minutes after his teacher explained it.",
+        clue: "Cepat faham dan pintar dalam pelajaran."
+      },
+      {
+        id: 29,
+        idiom: "tanda mata",
+        meaning: "hadiah yang diberikan sebagai kenangan",
+        meaningEn: "keepsake / memento / souvenir given for remembrance",
+        category: "p3p4",
+        scenario: "Sebelum cikgu praktikum kembali ke NIE, murid-murid Darjah Empat Cemerlang menghadiahkannya bingkai foto sebagai ________.",
+        scenarioEn: "Before the practicum teacher returned to NIE, the Primary 4 students gifted him a photo frame as a keepsake.",
+        clue: "Cenderamata yang dihadiahkan untuk kenang-kenangan."
+      },
+      {
+        id: 30,
+        idiom: "tolak ansur",
+        meaning: "bersefahaman / saling memberi",
+        meaningEn: "mutual compromise, understanding and give-and-take",
+        category: "p3p4",
+        scenario: "Semasa berkongsi meja belajar di perpustakaan Tampines, Hakim dan Danish mengamalkan sikap ________ supaya mereka berdua dapat belajar dengan selesa.",
+        scenarioEn: "While sharing a study desk at Tampines library, Hakim and Danish practiced mutual compromise so both could study comfortably.",
+        clue: "Saling bertolak ansur dan bermuafakat secara harmoni."
+      }
+    ];
+
+    /* ==========================================================================
+       CATEGORY 2: DARJAH 5 & 6 (STRICT APPROVED 30 ITEMS)
+       ========================================================================== */
+    const APPROVED_P5P6 = [
+      {
+        id: 31,
+        idiom: "air dicencang tiada putus",
+        meaning: "dua orang yang bersaudara tidak dapat dipisahkan oleh perselisihan",
+        meaningEn: "blood ties between siblings cannot be severed by arguments",
+        category: "p5p6",
+        scenario: "Walaupun Azman dan adiknya berselisih faham tentang pembahagian tugas mengemas bilik, mereka berbaik semula kerana persaudaraan bak ________.",
+        scenarioEn: "Although Azman and his younger brother disagreed over room chores, they reconciled within hours because familial ties cannot be broken.",
+        clue: "Hubungan darah adik-beradik yang kekal utuh walaupun berselisih."
+      },
+      {
+        id: 32,
+        idiom: "bagai aur dengan tebing",
+        meaning: "hidup saling bekerjasama",
+        meaningEn: "living in close mutual cooperation and community support",
+        category: "p5p6",
+        scenario: "Penduduk estet kejiranan Ang Mo Kio hidup harmoni dan saling membantu menjayakan kempen kitar semula, persis ________.",
+        scenarioEn: "Residents of the Ang Mo Kio neighborhood live harmoniously and assist one another in running the recycling campaign, just like bamboo and riverbank.",
+        clue: "Bekerjasama rapat dan bantu-membantu dalam komuniti."
+      },
+      {
+        id: 33,
+        idiom: "bagai dakwat dengan kertas",
+        meaning: "tidak pernah bercerai, sangat cocok",
+        meaningEn: "inseparable companions, perfectly matched and always together",
+        category: "p5p6",
+        scenario: "Sejak zaman tadika hingga kini di Darjah Enam, persahabatan antara Amira dengan Nadia tidak pernah terputus, persis ________.",
+        scenarioEn: "From kindergarten days until now in Primary Six, the bond between Amira and Nadia has never been broken, inseparable like ink on paper.",
+        clue: "Dua sahabat karib yang sangat serasi dan sentiasa bersama."
+      },
+      {
+        id: 34,
+        idiom: "bagai isi dengan kuku",
+        meaning: "sangat rapat",
+        meaningEn: "extremely close, intimate and inseparable relationship",
+        category: "p5p6",
+        scenario: "Hubungan silaturahim antara kedua-dua sepupu itu amat akrab dan sentiasa tolong-menolong bagai ________.",
+        scenarioEn: "The kinship between the two cousins is deeply affectionate and mutually supportive, inseparable like flesh and fingernail.",
+        clue: "Perhubungan yang teramat akrab dan sukar dipisahkan."
+      },
+      {
+        id: 35,
+        idiom: "bagai menghitung bulu kambing",
+        meaning: "mengerjakan sesuatu yang sia-sia",
+        meaningEn: "doing a completely futile, wasteful or impossible task",
+        category: "p5p6",
+        scenario: "Menasihati orang yang degil dan tidak mahu berubah sikapnya ibarat ________ kerana sepatah pun kata-kata kita tidak diendahkannya.",
+        scenarioEn: "Advising someone who is obstinate and refuses to change is like counting sheep's wool because not a single word is heeded.",
+        clue: "Melakukan perbuatan yang langsung tidak mendatangkan faedah."
+      },
+      {
+        id: 36,
+        idiom: "bagai tikus membaiki labu",
+        meaning: "orang yang cuba membaiki sesuatu yang tidak diketahuinya, akhirnya merosakkannya",
+        meaningEn: "an unskilled person who tries to repair something unfamiliar, only to ruin it further",
+        category: "p5p6",
+        scenario: "Tindakan Danish cuba membaiki komputer riba kakaknya tanpa pengetahuan teknikal ibarat ________ kerana peranti itu akhirnya langsung tidak dapat dihidupkan.",
+        scenarioEn: "Danish's action of attempting to fix his sister's laptop without technical knowledge was counterproductive, ruining the device so it wouldn't turn on.",
+        clue: "Cuba membaiki barang tanpa ilmu sehingga semakin rosak."
+      },
+      {
+        id: 37,
+        idiom: "banting tulang",
+        meaning: "kerja keras dengan bermati-matian",
+        meaningEn: "working extremely hard with sweat and toil",
+        category: "p5p6",
+        scenario: "Bapa sanggup ________ memandu teksi dari awal pagi hingga lewat malam demi menyara pendidikan anak-anaknya di menara gading.",
+        scenarioEn: "Father is willing to work relentlessly driving a taxi from dawn to late night to finance his children's tertiary education.",
+        clue: "Bekerja bersungguh-sungguh dengan penuh keringat dan tenaga."
+      },
+      {
+        id: 38,
+        idiom: "berani mati",
+        meaning: "sangat tekad",
+        meaningEn: "fearless, resolute and exceptionally determined",
+        category: "p5p6",
+        scenario: "Pasukan bomba SCDF menunjukkan semangat ________ semasa meredah asap tebal untuk menyelamatkan mangsa kebakaran flat di Toa Payoh.",
+        scenarioEn: "The SCDF firefighters displayed resolute courage when braving thick smoke to rescue victims of a flat fire in Toa Payoh.",
+        clue: "Keberanian luar biasa dan keazaman tinggi tanpa gentar."
+      },
+      {
+        id: 39,
+        idiom: "diam-diam ubi",
+        meaning: "pendiam tetapi berfikir atau banyak pengetahuan",
+        meaningEn: "a quiet person who thinks deeply or possesses great knowledge and capability",
+        category: "p5p6",
+        scenario: "Meskipun jarang bersuara di dalam bilik darjah, Zahir rupa-rupanya seorang yang ________ kerana dia berjaya memprogramkan aplikasi robotik yang canggih.",
+        scenarioEn: "Although he rarely speaks in class, Zahir is quietly profound because he successfully programmed a sophisticated robotics app.",
+        clue: "Kelihatan senyap tetapi bijak dan berpengetahuan luas."
+      },
+      {
+        id: 40,
+        idiom: "kata putus",
+        meaning: "ketentuan terakhir / keputusan rundingan",
+        meaningEn: "final verdict, conclusive decision or agreed consensus",
+        category: "p5p6",
+        scenario: "Setelah berbincang selama hampir sejam, ahli jawatankuasa perkhemahan sekolah akhirnya mencapai ________ mengenai tarikh dan tapak aktiviti.",
+        scenarioEn: "After deliberating for almost an hour, the school camp committee finally reached a conclusive decision regarding the dates and campsite.",
+        clue: "Keputusan muktamad setelah bermesyuarat."
+      },
+      {
+        id: 41,
+        idiom: "lapang dada",
+        meaning: "berasa senang atau mempunyai perasaan yang sabar",
+        meaningEn: "feeling relieved, peaceful, patient and magnanimous",
+        category: "p5p6",
+        scenario: "Irfan menerima teguran membina daripada gurunya dengan sikap ________ dan berjanji akan memperbaik mutu karangannya.",
+        scenarioEn: "Irfan received constructive criticism from his teacher with a patient, open heart and promised to improve his essay writing quality.",
+        clue: "Menerima sesuatu dengan tenang, sabar dan reda."
+      },
+      {
+        id: 42,
+        idiom: "makan suap",
+        meaning: "menerima rasuah",
+        meaningEn: "taking bribes or accepting corruption",
+        category: "p5p6",
+        scenario: "Undang-undang Singapura amat tegas dan tidak bertolak ansur terhadap mana-mana pegawai yang disyaki terlibat dalam amalan ________.",
+        scenarioEn: "Singapore law is strictly zero-tolerant towards any official suspected of being involved in taking bribes.",
+        clue: "Perbuatan keji menerima sogokan wang haram."
+      },
+      {
+        id: 43,
+        idiom: "memerah otak",
+        meaning: "berfikir / belajar bersungguh-sungguh",
+        meaningEn: "thinking hard or studying intensely to crack a problem",
+        category: "p5p6",
+        scenario: "Para peserta olimpiad matematik itu terpaksa ________ selama dua jam untuk menyelesaikan soalan geometri bertaraf antarabangsa.",
+        scenarioEn: "The math olympiad participants had to rack their brains for two hours to solve international-grade geometry questions.",
+        clue: "Berfikir sedalam-dalamnya untuk menyelesaikan soalan sukar."
+      },
+      {
+        id: 44,
+        idiom: "mengorak langkah",
+        meaning: "berikhtiar",
+        meaningEn: "taking active steps or striving earnestly into action",
+        category: "p5p6",
+        scenario: "Sekolah rendah kami mula ________ untuk mendidik murid-murid tentang pemuliharaan alam sekitar menerusi kebun hidroponik di atas bumbung.",
+        scenarioEn: "Our primary school began taking steps to educate students on environmental conservation through a rooftop hydroponic garden.",
+        clue: "Memulakan tindakan dan ikhtiar baharu."
+      },
+      {
+        id: 45,
+        idiom: "panjang akal",
+        meaning: "bijaksana",
+        meaningEn: "resourceful, wise and sharp in judgment",
+        category: "p5p6",
+        scenario: "Sebagai pengakap kanun, Qayyim yang ________ itu berjaya mencipta penapis air bersih menggunakan pasir dan arang semasa kecemasan di hutan.",
+        scenarioEn: "As a scout, the resourceful Qayyim created a clean water filter using sand and charcoal during a forest emergency.",
+        clue: "Mempunyai akal fikiran yang cerdik dan bijaksana."
+      },
+      {
+        id: 46,
+        idiom: "perah tenaga",
+        meaning: "bertungkus-lumus",
+        meaningEn: "exerting physical energy or striving tirelessly",
+        category: "p5p6",
+        scenario: "Semua ahli pasukan ragbi sekolah terpaksa ________ menjalani latihan fizikal intensif demi mempertahankan kejuaraan peringkat kebangsaan.",
+        scenarioEn: "All members of the school rugby team had to exert their utmost physical energy undergoing intensive conditioning to defend the championship.",
+        clue: "Mengerah kekuatan fizikal dan bertungkus-lumus."
+      },
+      {
+        id: 47,
+        idiom: "putih hati",
+        meaning: "ikhlas",
+        meaningEn: "sincere, pure-hearted and free from deceit",
+        category: "p5p6",
+        scenario: "Bantuan kewangan yang dihulurkan oleh Encik Razak kepada mangsa kemalangan itu diberikan dengan penuh ________ tanpa mengharapkan sebarang ganjaran.",
+        scenarioEn: "The financial assistance provided by Mr. Razak to the accident victim was given with complete sincerity without expecting any reward.",
+        clue: "Niat yang ikhlas dan bersih daripada kepura-puraan."
+      },
+      {
+        id: 48,
+        idiom: "seperti anjing dengan kucing",
+        meaning: "dua orang yang sering bertengkar apabila bertemu",
+        meaningEn: "two people who bicker constantly whenever they meet",
+        category: "p5p6",
+        scenario: "Kedua-dua orang adik-beradik itu kerap bertengkar ________ mengenai alat kawalan televisyen, namun mereka tetap saling menyayangi.",
+        scenarioEn: "The two siblings bicker like cats and dogs over the TV remote, yet they remain deeply affectionate towards each other.",
+        clue: "Kerap berselisih atau bergaduh setiap kali bersua."
+      },
+      {
+        id: 49,
+        idiom: "seperti garam jatuh di air",
+        meaning: "cepat meresap atau segera dimengerti nasihat atau pelajaran",
+        meaningEn: "readily absorbing advice, lessons or instructions instantly",
+        category: "p5p6",
+        scenario: "Nasihat yang disampaikan oleh ustaz semasa tazkirah pagi itu mudah difahami dan diterima oleh murid-murid ________.",
+        scenarioEn: "The words of advice shared during the morning talk were absorbed instantly by the students, just like salt dissolving in water.",
+        clue: "Pelajaran atau pengajaran yang segera difahami dan dipatuhi."
+      },
+      {
+        id: 50,
+        idiom: "seperti kacang lupakan kulit",
+        meaning: "tidak mengenang jasa atau budi orang yang pernah membela atau menolongnya",
+        meaningEn: "ungrateful person who forgets the kindness of past benefactors",
+        category: "p5p6",
+        scenario: "Jangan sesekali bersikap ________ terhadap cikgu tadika yang telah bersusah payah membimbing kita mengenal huruf dan membaca.",
+        scenarioEn: "Never behave ungratefully like the peanut forgetting its shell towards your kindergarten teachers who painstakingly taught you literacy.",
+        clue: "Orang yang tidak tahu berterima kasih atas budi lalu."
+      },
+      {
+        id: 51,
+        idiom: "seperti katak di bawah tempurung",
+        meaning: "terhad pengetahuan atau pengalaman / apa yang diketahui ialah hal-hal yang ada di sekelilingnya sahaja",
+        meaningEn: "narrow-minded, possessing limited experience or knowledge of the wider world",
+        category: "p5p6",
+        scenario: "Kita digalakkan banyak membaca akhbar dan melayari ensiklopedia agar tidak menjadi ________ dalam era digital ini.",
+        scenarioEn: "We are encouraged to read newspapers and browse encyclopedias so that we do not end up narrow-minded in this digital era.",
+        clue: "Pemikiran sempit kerana kurang pendedahan kepada dunia luar."
+      },
+      {
+        id: 52,
+        idiom: "seperti lipas kudung",
+        meaning: "selalu bergerak dengan cepat / selalu sibuk bekerja",
+        meaningEn: "moving around very swiftly, bustling about energetically",
+        category: "p5p6",
+        scenario: "Pelayan di restoran nasi padang Kampong Glam itu bergerak pantas ________ melayani pelanggan yang berpusu-pusu tiba pada waktu makan tengah hari.",
+        scenarioEn: "The server at the Kampong Glam nasi padang restaurant moved energetically and swiftly serving waves of lunch customers.",
+        clue: "Pantas dan lincah membuat kerja tanpa henti."
+      },
+      {
+        id: 53,
+        idiom: "seperti pahat dengan penukul",
+        meaning: "satu sama lain bantu-membantu",
+        meaningEn: "working together and complementing each other in synergy",
+        category: "p5p6",
+        scenario: "Dalam menjayakan pameran sains sekolah, Ali dan Muthu saling bekerjasama menyusun radas ________ demi kejayaan bersama.",
+        scenarioEn: "In making the school science fair a success, Ali and Muthu collaborated synergistically to assemble the apparatus for mutual success.",
+        clue: "Saling memerlukan dan bantu-membantu secara padu."
+      },
+      {
+        id: 54,
+        idiom: "tahan hati",
+        meaning: "tabah",
+        meaningEn: "persevering, resilient and patient in the face of trials",
+        category: "p5p6",
+        scenario: "Walaupun mengalami kecederaan kaki yang memerlukan rawatan fisioterapi berbulan-bulan, atlet muda itu tetap ________ dan tabah menjalani latihan semula.",
+        scenarioEn: "Despite suffering a leg injury that required months of physiotherapy, the young athlete remained resilient and determined in resuming training.",
+        clue: "Kekuatan mental dan ketabahan menghadapi kesusahan."
+      },
+      {
+        id: 55,
+        idiom: "tahan uji",
+        meaning: "berani diuji kebaikan atau keberanian",
+        meaningEn: "proven integrity, steadfast character and courage when tested",
+        category: "p5p6",
+        scenario: "Kejujuran bendahari persatuan pengakap itu terbukti ________ apabila akaun kewangan yang diauditnya berkeadaan sangat teratur dan telus.",
+        scenarioEn: "The integrity of the scout troop treasurer proved steadfast and tested when audited financial accounts showed total transparency.",
+        clue: "Budi dan keteguhan peribadi yang berani dinilai atau diuji."
+      },
+      {
+        id: 56,
+        idiom: "tajam hati",
+        meaning: "pintar atau cerdas",
+        meaningEn: "intellectually sharp, clever and bright",
+        category: "p5p6",
+        scenario: "Oleh sebab dia seorang murid yang ________, Sufian berjaya merungkai teka-teki pemikiran logik dalam pertandingan catur antarabangsa.",
+        scenarioEn: "Because he is an intellectually sharp student, Sufian successfully cracked the logical thinking puzzle in the international chess match.",
+        clue: "Cerdas fikiran dan pintar berfikir."
+      },
+      {
+        id: 57,
+        idiom: "tajam ingatan",
+        meaning: "tidak cepat lupa / sentiasa ingat apa yang berlaku di sekitarnya",
+        meaningEn: "having a sharp memory; never easily forgetting events or facts",
+        category: "p5p6",
+        scenario: "Walaupun usianya sudah mencecah lapan puluh tahun, Nenek Kalsom masih ________ dan mengingati nama setiap cucunya dengan tepat.",
+        scenarioEn: "Although she is eighty years old, Grandma Kalsom still possesses a sharp memory and recalls every grandchild's name accurately.",
+        clue: "Daya ingatan yang kuat dan sukar lupa."
+      },
+      {
+        id: 58,
+        idiom: "tangan kosong",
+        meaning: "datang bertandang ke sesuatu tempat tanpa membawa apa-apa",
+        meaningEn: "arriving or returning empty-handed without any gifts or items",
+        category: "p5p6",
+        scenario: "Adat orang Melayu mengajar kita agar tidak datang bertandang dengan ________ apabila menziarahi orang sakit di hospital.",
+        scenarioEn: "Malay custom teaches us not to visit someone in hospital empty-handed without bringing a thoughtful gift.",
+        clue: "Hadir ke rumah orang tanpa membawa sebarang buah tangan."
+      },
+      {
+        id: 59,
+        idiom: "tangan terbuka",
+        meaning: "menerima kedatangan seseorang dengan gembira atau sukacita",
+        meaningEn: "welcoming visitors or assistance with open arms and warmth",
+        category: "p5p6",
+        scenario: "Keluarga Pak Kassim menyambut kedatangan guru kelas anak mereka ke rumah terbuka dengan ________ dan mesra.",
+        scenarioEn: "Pak Kassim's family welcomed their child's teacher to their open house gathering with open arms and genuine warmth.",
+        clue: "Menyambut tetamu dengan sukacita dan berbesar hati."
+      },
+      {
+        id: 60,
+        idiom: "tulang belakang",
+        meaning: "sumber kekuatan atau orang yang dianggap tempat berlindung dalam sesuatu kumpulan dan lain-lain",
+        meaningEn: "the backbone, core pillar of strength or chief supporter of a team",
+        category: "p5p6",
+        scenario: "Kapten pasukan bola sepak itu merupakan ________ yang sentiasa menaikkan semangat rakan-rakannya ketika ketinggalan jaringan gol.",
+        scenarioEn: "The football team captain is the backbone who always rallies his teammates' spirits when trailing behind in goals.",
+        clue: "Punca kekuatan utama atau tunggak pasukan."
+      }
+    ];
+
+    let currentLevel = 'p3p4';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let currentFontSize = 100;
+    let isBrakeActive = true;
+    let brakeTimer = null;
+    let brakeCountdown = 3;
+    let isScenarioEnVisible = false;
+    let isDyslexiaActive = false;
+    let selectedWordForTTS = "";
+    let kamusFilter = 'all';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildQuizQuestions('p3p4');
+      renderQuestion();
+      populateKamusGrid();
+    });
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(150, Math.max(80, currentFontSize + delta));
+      document.documentElement.style.fontSize = `${currentFontSize}%`;
+      const display = document.getElementById('fontSizeDisplay');
+      if (display) display.textContent = `${currentFontSize}%`;
+    }
+
+    function toggleDyslexiaMode() {
+      isDyslexiaActive = !isDyslexiaActive;
+      document.body.classList.toggle('dyslexia-active', isDyslexiaActive);
+      const btn = document.getElementById('dyslexiaBtn');
+      if (isDyslexiaActive) {
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-emerald-600', 'text-white');
+      } else {
+        btn.classList.remove('bg-emerald-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      }
+    }
+
+    function buildQuizQuestions(level) {
+      let pool = [];
+      if (level === 'p3p4') {
+        pool = [...APPROVED_P3P4];
+      } else if (level === 'p5p6') {
+        pool = [...APPROVED_P5P6];
+      } else if (level === 'mixed') {
+        pool = [...APPROVED_P3P4, ...APPROVED_P5P6];
+      }
+
+      pool.sort(() => Math.random() - 0.5);
+      currentQuestions = pool;
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      updateHeaderMetrics();
+    }
+
+    function switchLevel(lvl) {
+      currentLevel = lvl;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm', 'shadow-emerald-600/30');
+        btn.classList.add('bg-slate-100', 'text-slate-600');
+      });
+
+      const activeBtn = document.getElementById(`tab-${lvl}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+        activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm', 'shadow-emerald-600/30');
+      }
+
+      const quizView = document.getElementById('quizView');
+      const kamusView = document.getElementById('kamusView');
+
+      if (lvl === 'kamus') {
+        quizView.classList.add('hidden');
+        kamusView.classList.remove('hidden');
+        populateKamusGrid();
+      } else {
+        quizView.classList.remove('hidden');
+        kamusView.classList.add('hidden');
+        buildQuizQuestions(lvl);
+        renderQuestion();
+      }
+    }
+
+    function restartCurrentQuiz() {
+      if (currentLevel === 'kamus') {
+        switchLevel('p3p4');
+      } else {
+        buildQuizQuestions(currentLevel);
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      if (currentIndex >= currentQuestions.length) {
+        showCompletionModal();
+        return;
+      }
+
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById('qBadgeNum').textContent = currentIndex + 1;
+      document.getElementById('questionCounterText').textContent = `Soalan ${currentIndex + 1} / ${total}`;
+      const pct = ((currentIndex + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const lvlBadge = document.getElementById('levelIndicatorBadge');
+      if (currentLevel === 'p3p4') lvlBadge.textContent = "Darjah 3 & 4";
+      else if (currentLevel === 'p5p6') lvlBadge.textContent = "Darjah 5 & 6";
+      else lvlBadge.textContent = "Campuran (P3–P6)";
+
+      document.getElementById('explanationPanel').classList.add('hidden');
+      document.getElementById('clueBox').classList.add('hidden');
+      
+      isScenarioEnVisible = false;
+      const enBox = document.getElementById('scenarioEnBox');
+      enBox.classList.add('hidden');
+      document.getElementById('scenarioEnContent').textContent = `"${q.scenarioEn}"`;
+      document.getElementById('scenarioEnToggleBtnText').textContent = "Terjemahan Situasi (EN)";
+      document.getElementById('scenarioEnToggleBtn').classList.remove('bg-sky-200', 'font-bold');
+
+      document.getElementById('clueText').textContent = q.clue;
+
+      renderScenarioHtml(q.scenario);
+      renderMcqChoices(q);
+      handleImpulseBrake();
+    }
+
+    function renderScenarioHtml(scenarioText) {
+      const container = document.getElementById('scenarioContainer');
+      container.innerHTML = "";
+
+      const BLANK_TOKEN = "___BLANK_PERIBAHASA___";
+      const safeText = scenarioText.replace(/________/g, BLANK_TOKEN);
+      const rawSentences = safeText.split(/(?<=[.?!])\s+/);
+
+      rawSentences.forEach((sentence) => {
+        const sentenceSpan = document.createElement('span');
+        sentenceSpan.className = "sentence-item inline mr-1.5";
+
+        const words = sentence.split(/\s+/);
+        words.forEach((token) => {
+          if (!token) return;
+
+          if (token.includes(BLANK_TOKEN)) {
+            const blankBadge = document.createElement('span');
+            blankBadge.className = "inline-block px-3 py-0.5 mx-1 font-semibold bg-emerald-100 text-emerald-900 border-2 border-dashed border-emerald-400 rounded-xl text-xs sm:text-sm select-none shadow-2xs";
+            blankBadge.textContent = "[ ? Pilihan Jawapan ? ]";
+            sentenceSpan.appendChild(blankBadge);
+            sentenceSpan.appendChild(document.createTextNode(" "));
+            return;
+          }
+
+          const match = token.match(/^([a-zA-Z0-9'-]+)(.*)$/);
+          if (match) {
+            const cleanWord = match[1];
+            const trailingPunct = match[2];
+
+            const wordSpan = document.createElement('span');
+            wordSpan.className = "interactive-word";
+            wordSpan.textContent = cleanWord;
+            wordSpan.onclick = () => openWordModal(cleanWord);
+            sentenceSpan.appendChild(wordSpan);
+
+            if (trailingPunct) {
+              sentenceSpan.appendChild(document.createTextNode(trailingPunct));
+            }
+          } else {
+            sentenceSpan.appendChild(document.createTextNode(token));
+          }
+
+          sentenceSpan.appendChild(document.createTextNode(" "));
+        });
+
+        container.appendChild(sentenceSpan);
+      });
+    }
+
+    function renderMcqChoices(currentQ) {
+      const grid = document.getElementById('mcqOptionsGrid');
+      grid.innerHTML = "";
+
+      const sourcePool = (currentQ.category === 'p3p4') ? APPROVED_P3P4 : APPROVED_P5P6;
+      const otherChoices = sourcePool.filter(item => item.idiom !== currentQ.idiom);
+      otherChoices.sort(() => Math.random() - 0.5);
+
+      const options = [currentQ.idiom, otherChoices[0].idiom, otherChoices[1].idiom, otherChoices[2].idiom];
+      options.sort(() => Math.random() - 0.5);
+
+      const optionLetters = ['A', 'B', 'C', 'D'];
+
+      options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.id = `mcq-opt-${i}`;
+        btn.className = "mcq-option-btn group w-full text-left p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-400 hover:bg-emerald-50/50 flex items-start gap-3 shadow-xs";
+        
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-800 text-xs font-semibold flex items-center justify-center shrink-0 border border-slate-200 transition">
+            ${optionLetters[i]}
+          </span>
+          <div class="flex-1">
+            <span class="text-sm md:text-base text-slate-800 block">
+              ${optText}
+            </span>
+          </div>
+        `;
+
+        btn.onclick = () => handleSelectAnswer(optText, currentQ);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleImpulseBrake() {
+      const banner = document.getElementById('impulseBrakeBanner');
+      const buttons = document.querySelectorAll('.mcq-option-btn');
+
+      if (!isBrakeActive) {
+        banner.classList.add('hidden');
+        buttons.forEach(b => {
+          b.disabled = false;
+          b.classList.remove('opacity-60', 'cursor-not-allowed');
+        });
+        return;
+      }
+
+      brakeCountdown = 3;
+      banner.classList.remove('hidden');
+      document.getElementById('brakeCountdownDisplay').textContent = `${brakeCountdown}s`;
+
+      buttons.forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-60', 'cursor-not-allowed');
+      });
+
+      clearInterval(brakeTimer);
+      brakeTimer = setInterval(() => {
+        brakeCountdown--;
+        if (brakeCountdown > 0) {
+          document.getElementById('brakeCountdownDisplay').textContent = `${brakeCountdown}s`;
+        } else {
+          clearInterval(brakeTimer);
+          banner.classList.add('hidden');
+          buttons.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('opacity-60', 'cursor-not-allowed');
+          });
+        }
+      }, 1000);
+    }
+
+    function toggleBrakeSystem() {
+      isBrakeActive = !isBrakeActive;
+      const statusText = document.getElementById('brakeStatusText');
+      const icon = document.getElementById('brakeIcon');
+
+      if (isBrakeActive) {
+        statusText.textContent = "3s Aktif";
+        icon.textContent = "⏱️";
+      } else {
+        statusText.textContent = "Dimatikan";
+        icon.textContent = "⚡";
+        clearInterval(brakeTimer);
+        document.getElementById('impulseBrakeBanner').classList.add('hidden');
+        document.querySelectorAll('.mcq-option-btn').forEach(b => {
+          b.disabled = false;
+          b.classList.remove('opacity-60', 'cursor-not-allowed');
+        });
+      }
+    }
+
+    function handleSelectAnswer(selectedIdiom, questionData) {
+      clearInterval(brakeTimer);
+      const isCorrect = (selectedIdiom === questionData.idiom);
+      const buttons = document.querySelectorAll('.mcq-option-btn');
+      
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('cursor-default');
+        const text = btn.innerText;
+        if (text.includes(questionData.idiom)) {
+          btn.classList.remove('bg-white', 'border-slate-200');
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-400');
+        } else if (text.includes(selectedIdiom) && !isCorrect) {
+          btn.classList.remove('bg-white', 'border-slate-200');
+          btn.classList.add('bg-rose-50', 'border-rose-400', 'ring-1', 'ring-rose-300');
+        }
+      });
+
+      if (isCorrect) {
+        score += 10;
+        streak += 1;
+        playAudioTone(true);
+        showExplanationPanel(true, questionData);
+      } else {
+        streak = 0;
+        playAudioTone(false);
+        showExplanationPanel(false, questionData);
+      }
+
+      updateHeaderMetrics();
+    }
+
+    function showExplanationPanel(isCorrect, qData) {
+      const panel = document.getElementById('explanationPanel');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+
+      panel.classList.remove('hidden');
+
+      if (isCorrect) {
+        panel.className = "rounded-2xl p-5 border bg-emerald-50/90 border-emerald-300 shadow-sm";
+        icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold bg-emerald-200 text-emerald-800";
+        icon.textContent = "✅";
+        title.textContent = "Tahniah, Tepat Sekali!";
+        title.className = "text-base font-bold text-emerald-900";
+      } else {
+        panel.className = "rounded-2xl p-5 border bg-amber-50/90 border-amber-300 shadow-sm";
+        icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold bg-amber-200 text-amber-900";
+        icon.textContent = "💡";
+        title.textContent = `Jawapan Tepat: "${qData.idiom}"`;
+        title.className = "text-base font-bold text-amber-950";
+      }
+
+      document.getElementById('officialMeaningText').textContent = qData.meaning;
+      document.getElementById('englishMeaningText').textContent = `"${qData.meaningEn}"`;
+      document.getElementById('contextNoteText').textContent = `Konteks Situasi: ${qData.clue}`;
+    }
+
+    function handleNextQuestion() {
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function updateHeaderMetrics() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+    }
+
+    function toggleScenarioTranslation(forceState = null) {
+      const box = document.getElementById('scenarioEnBox');
+      const btnText = document.getElementById('scenarioEnToggleBtnText');
+      const btn = document.getElementById('scenarioEnToggleBtn');
+
+      if (forceState !== null) {
+        isScenarioEnVisible = forceState;
+      } else {
+        isScenarioEnVisible = !isScenarioEnVisible;
+      }
+
+      if (isScenarioEnVisible) {
+        box.classList.remove('hidden');
+        btnText.textContent = "Sembunyi Maksud (EN)";
+        btn.classList.add('bg-sky-200', 'font-bold');
+      } else {
+        box.classList.add('hidden');
+        btnText.textContent = "Terjemahan Situasi (EN)";
+        btn.classList.remove('bg-sky-200', 'font-bold');
+      }
+    }
+
+    function toggleClueBox() {
+      const box = document.getElementById('clueBox');
+      box.classList.toggle('hidden');
+    }
+
+    function openWordModal(word) {
+      const cleanWord = word.toLowerCase().replace(/[^a-zA-Z0-9'-]/g, '').trim();
+      selectedWordForTTS = cleanWord;
+
+      document.getElementById('dictWordMalay').textContent = word;
+      
+      const entry = findWordMeaning(cleanWord);
+      if (entry) {
+        document.getElementById('dictRootWord').textContent = `Kata dasar: ${entry.root || cleanWord}`;
+        document.getElementById('dictWordEnglish').textContent = entry.en;
+      } else {
+        document.getElementById('dictRootWord').textContent = `Perkataan dalam ayat`;
+        document.getElementById('dictWordEnglish').textContent = `Contextual term in sentence`;
+      }
+
+      document.getElementById('wordDictionaryModal').classList.remove('hidden');
+    }
+
+    function closeWordModal() {
+      document.getElementById('wordDictionaryModal').classList.add('hidden');
+    }
+
+    function playAudioTone(isCorrect) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.35);
+          });
+        } else {
+          [220, 174.61].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.3);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.3);
+          });
+        }
+      } catch (err) {
+        console.warn('Audio tone unavailable', err);
+      }
+    }
+
+    function playNaturalMalayAudio(textToSpeak, btnConfig = null) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      let origIcon = "🔊";
+      let origText = "";
+      if (btnConfig) {
+        if (btnConfig.iconEl) {
+          origIcon = btnConfig.iconEl.textContent;
+          btnConfig.iconEl.textContent = "⏳";
+        }
+        if (btnConfig.textEl) {
+          origText = btnConfig.textEl.textContent;
+          btnConfig.textEl.textContent = "Membaca...";
+        }
+      }
+
+      function resetBtn() {
+        if (btnConfig) {
+          if (btnConfig.iconEl) btnConfig.iconEl.textContent = origIcon;
+          if (btnConfig.textEl) btnConfig.textEl.textContent = origText;
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        const voices = window.speechSynthesis.getVoices();
+        
+        const msVoice = voices.find(v => 
+          v.lang.startsWith('ms') || 
+          v.lang.startsWith('id') || 
+          v.name.toLowerCase().includes('melayu') || 
+          v.name.toLowerCase().includes('malay') || 
+          v.name.toLowerCase().includes('indonesia') ||
+          v.name.toLowerCase().includes('damayanti') ||
+          v.name.toLowerCase().includes('yasmin') ||
+          v.name.toLowerCase().includes('andika')
+        );
+
+        if (msVoice) {
+          utterance.voice = msVoice;
+          utterance.lang = msVoice.lang;
+        } else {
+          utterance.lang = 'ms-MY';
+        }
+
+        utterance.rate = 0.88;
+        utterance.pitch = 1.0;
+        utterance.onend = () => resetBtn();
+        utterance.onerror = () => resetBtn();
+        window.speechSynthesis.speak(utterance);
+      } else {
+        resetBtn();
+      }
+    }
+
+    function speakScenarioText() {
+      const q = currentQuestions[currentIndex];
+      const textToRead = q.scenario.replace(/________/g, "tempat kosong");
+      playNaturalMalayAudio(textToRead, {
+        iconEl: document.getElementById('btnReadScenarioIcon'),
+        textEl: document.getElementById('btnReadScenarioText')
+      });
+    }
+
+    function speakOfficialExplanation() {
+      const q = currentQuestions[currentIndex];
+      const text = `${q.idiom}. Makna sukatan pelajaran ialah: ${q.meaning}.`;
+      playNaturalMalayAudio(text);
+    }
+
+    function speakMalayWord() {
+      if (!selectedWordForTTS) return;
+      playNaturalMalayAudio(selectedWordForTTS, {
+        iconEl: document.getElementById('btnSpeakWordIcon'),
+        textEl: document.getElementById('btnSpeakWordText')
+      });
+    }
+
+    function speakSpecificText(txt) {
+      playNaturalMalayAudio(txt);
+    }
+
+    function populateKamusGrid() {
+      const grid = document.getElementById('kamusGrid');
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      let items = [...APPROVED_P3P4, ...APPROVED_P5P6];
+      const query = (document.getElementById('kamusSearchInput')?.value || '').toLowerCase().trim();
+
+      if (kamusFilter === 'p3p4') {
+        items = items.filter(i => i.category === 'p3p4');
+      } else if (kamusFilter === 'p5p6') {
+        items = items.filter(i => i.category === 'p5p6');
+      }
+
+      if (query) {
+        items = items.filter(i => 
+          i.idiom.toLowerCase().includes(query) || 
+          i.meaning.toLowerCase().includes(query) || 
+          i.meaningEn.toLowerCase().includes(query)
+        );
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        const isP3 = item.category === 'p3p4';
+        card.className = "p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-emerald-300 transition flex flex-col justify-between";
+        
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isP3 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-teal-50 text-teal-800 border border-teal-200'}">
+                ${isP3 ? 'Darjah 3 & 4' : 'Darjah 5 & 6'}
+              </span>
+              <button onclick="speakSpecificText('${item.idiom}')" class="text-xs text-slate-400 hover:text-emerald-700 p-1" title="Sebut peribahasa">
+                🔊
+              </button>
+            </div>
+            <h4 class="text-base font-bold text-slate-800 mb-1">
+              ${item.idiom}
+            </h4>
+            <p class="text-xs font-semibold text-emerald-800 mb-1 leading-snug">
+              ${item.meaning}
+            </p>
+            <p class="text-xs text-slate-500 italic leading-snug">
+              "${item.meaningEn}"
+            </p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterKamusItems() {
+      populateKamusGrid();
+    }
+
+    function setKamusFilter(f) {
+      kamusFilter = f;
+      document.getElementById('kamusFilterAll').className = f === 'all' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300' : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      document.getElementById('kamusFilterP3').className = f === 'p3p4' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300' : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      document.getElementById('kamusFilterP5').className = f === 'p5p6' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300' : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      populateKamusGrid();
+    }
+
+    function showCompletionModal() {
+      const modal = document.getElementById('completionModal');
+      document.getElementById('finalScoreDisplay').textContent = score;
+      const totalPossible = currentQuestions.length * 10;
+      const accuracy = totalPossible > 0 ? Math.round((score / totalPossible) * 100) : 100;
+      document.getElementById('finalAccuracyDisplay').textContent = `${accuracy}%`;
+      modal.classList.remove('hidden');
+    }
+
+    function closeCompletionModal(repeatSame) {
+      document.getElementById('completionModal').classList.add('hidden');
+      if (repeatSame) {
+        buildQuizQuestions(currentLevel);
+      } else {
+        switchLevel('mixed');
+      }
+      renderQuestion();
+    }
+  </script>
+
+<style id="prb-style">
+/* ===== ADD-ON (PRB) STYLES: all start with .prb- or #prb ===== */
+body{padding-bottom:76px}
+#prbView,#prbLogin{position:fixed;left:0;right:0;top:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#prbView{z-index:40;background:#f8fafc;padding:14px 12px 96px;display:none}
+#prbLogin{z-index:70;background:linear-gradient(160deg,#ecfdf5,#f8fafc);display:none;padding:18px 12px}
+#prbNav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid #e2e8f0;display:none;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#prbNav button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:#475569;padding:4px 2px;border-radius:10px;cursor:pointer}
+#prbNav button b{display:block;font-size:18px;font-weight:400}
+#prbNav button.on{background:#d1fae5;color:#065f46;font-weight:600}
+.prb-wrap{max-width:860px;margin:0 auto}
+.prb-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin-bottom:12px}
+.prb-h{font-size:17px;font-weight:700;margin:0 0 8px;color:#0f172a}
+.prb-sub{font-size:12px;color:#64748b}
+.prb-btn{font:inherit;font-size:13px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:12px;padding:9px 12px;cursor:pointer;margin:3px 3px 3px 0}
+.prb-btn:hover{background:#e2e8f0}.prb-btn.pri{background:#059669;border-color:#059669;color:#fff;font-weight:600}.prb-btn.pri:hover{background:#047857}
+.prb-btn.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.prb-btn[disabled]{opacity:.5;cursor:not-allowed}
+.prb-btn.sel{background:#d1fae5;border-color:#10b981;color:#065f46;font-weight:600}
+.prb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.prb-in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;margin:4px 0 10px;background:#fff}
+.prb-chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;margin:0 4px 4px 0}
+.prb-chip.amb{background:#fffbeb;border-color:#fde68a;color:#92400e}.prb-chip.sky{background:#f0f9ff;border-color:#bae6fd;color:#075985}.prb-chip.red{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.prb-ul{margin:4px 0 0 18px;padding:0;font-size:12.5px;color:#334155;line-height:1.7}
+.prb-bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.prb-bar>i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#14b8a6)}
+.prb-opt{display:block;width:100%;text-align:left;font:inherit;font-weight:400;font-size:15px;line-height:1.55;padding:12px 14px;margin:0 0 9px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;cursor:pointer}
+.prb-opt:hover:not([disabled]){border-color:#10b981;background:#f0fdf9}.prb-opt.ok{background:#ecfdf5;border-color:#10b981;box-shadow:0 0 0 2px #6ee7b7}.prb-opt.bad{background:#fff1f2;border-color:#fb7185}.prb-opt.pick{background:#e0f2fe;border-color:#38bdf8}.prb-opt.done{background:#f1f5f9;color:#64748b}
+.prb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.prb-two{grid-template-columns:1fr}}
+.prb-tbl{width:100%;border-collapse:collapse;font-size:12.5px}.prb-tbl th,.prb-tbl td{padding:6px 5px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.prb-tbl tr.prb-click{cursor:pointer}.prb-tbl tr.prb-click:hover{background:#f0fdf9}
+.prb-al{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:10px;padding:2px 8px;color:#fff}
+.prb-badge{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #e2e8f0;border-radius:12px;font-size:12px}.prb-badge.off{opacity:.4;filter:grayscale(1)}.prb-badge b{font-size:22px;font-weight:400}
+.prb-flip{min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;font-size:20px}
+#prbToast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#0f172a;color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;z-index:90;display:none;max-width:90%}
+.prb-msg{font-size:13px;padding:8px 10px;border-radius:10px;margin:6px 0;display:none}.prb-msg.err{display:block;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.prb-msg.okk{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.prb-sync{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #e2e8f0;background:#fff;color:#475569}
+/* ===== END ADD-ON (PRB) STYLES ===== */
+</style>
+<script id="prb-addon">
+/* ===== ADD-ON (PRB) SCRIPT: sits on top of the original app; original code is untouched ===== */
+(function () {
+'use strict';
+const CFG = window.PRB_CONFIG || {};
+const SB_URL = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+const SB_KEY = String(CFG.SUPABASE_ANON_KEY || '');
+const CONFIGURED = /^https?:\/\//.test(SB_URL) && SB_KEY.length > 20 && !/PASTE/i.test(SB_URL + SB_KEY);
+const ALL = [].concat(APPROVED_P3P4, APPROVED_P5P6);
+const LV = ['p3', 'p4', 'p5', 'p6'];
+const LVN = { p3: 'Darjah 3', p4: 'Darjah 4', p5: 'Darjah 5', p6: 'Darjah 6' };
+const TYPES = ['Simpulan Bahasa', 'Perumpamaan', 'Pepatah', 'Bidalan', 'Kiasan'];
+/* EDIT HERE if the MOE list classifies an item differently: id -> type. Default = Simpulan Bahasa. */
+const TYPE_EXC = { 31: 'Pepatah', 32: 'Perumpamaan', 33: 'Perumpamaan', 34: 'Perumpamaan', 35: 'Perumpamaan', 36: 'Perumpamaan', 39: 'Pepatah', 48: 'Perumpamaan', 49: 'Perumpamaan', 50: 'Perumpamaan', 51: 'Perumpamaan', 52: 'Perumpamaan', 53: 'Perumpamaan' };
+const typeOf = id => TYPE_EXC[id] || 'Simpulan Bahasa';
+const TYPE_INFO = {
+  'Simpulan Bahasa': ['Kumpulan kata yang maksudnya lain daripada maksud setiap perkataan.', 'Idiom: the meaning differs from the words', 'ringan tulang'],
+  'Perumpamaan': ['Perbandingan menggunakan bagai, seperti, ibarat atau bak.', 'Simile-style proverb', 'bagai aur dengan tebing'],
+  'Pepatah': ['Ungkapan lama yang ringkas, mengandungi pengajaran atau hukum alam.', 'Traditional saying with a lesson', 'air dicencang tiada putus'],
+  'Bidalan': ['Ayat nasihat atau pedoman hidup yang dikatakan oleh orang tua-tua.', 'Advice-style saying', 'Bersatu teguh, bercerai roboh'],
+  'Kiasan': ['Ungkapan yang maksudnya tersirat, bukan makna sebenar.', 'Figurative expression', '(tiada dalam senarai 60 ini)']
+};
+const CONF = [[8, 14, 24], [1, 28, 45, 56], [4, 13], [32, 33, 34, 53], [37, 46], [41, 54], [11, 29], [21, 47], [31, 34]];
+const KIND_LBL = { makna: '🔤 Maksud → Peribahasa', ayat: '✍️ Ayat Yang Betul', padan: '🧩 Padankan', jenis: '🏷️ Jenis Peribahasa', asal: '📖 Latihan Asal' };
+const MODE_LBL = { rawak: 'Latihan Rawak', makna: 'Maksud → Peribahasa', ayat: 'Ayat Betul', padan: 'Padankan', jenis: 'Jenis', mock: 'Ujian Mock', betulkan: 'Betulkan Kesilapan', asal: 'Latihan Asal' };
+const MOCK_N = 20, MOCK_SEC = 900;
+const AL_COL = ['', '#047857', '#059669', '#10b981', '#65a30d', '#ca8a04', '#ea580c', '#dc2626', '#9f1239'];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const K = { sess: 'prb_session', last: 'prb_lastname', q: u => 'prb_q_' + u, c: u => 'prb_c_' + u, p: u => 'prb_p_' + u, s: u => 'prb_s_' + u, d: u => 'prb_d_' + u };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const slug = n => String(n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '') || ('x' + Array.from(String(n)).map(c => c.charCodeAt(0).toString(16)).join('').slice(0, 20));
+const sgDay = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+const fmtDT = d => new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Singapore', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+const byId = id => ALL.find(x => x.id === id);
+const alFromPct = p => p >= 90 ? 1 : p >= 85 ? 2 : p >= 80 ? 3 : p >= 75 ? 4 : p >= 65 ? 5 : p >= 45 ? 6 : p >= 20 ? 7 : 8;
+const alChip = al => `<span class="prb-al" style="background:${AL_COL[al]}">AL${al}</span>`;
+const poolOf = (lv, sc) => sc === 'all' ? ALL : (lv === 'p3' || lv === 'p4' ? APPROVED_P3P4 : APPROVED_P5P6);
+const speak = t => { try { if (typeof playNaturalMalayAudio === 'function') playNaturalMalayAudio(t); } catch (e) {} };
+function toast(m) { const t = $('prbToast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2600); }
+async function sha(s) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'x' + (h >>> 0).toString(16); }
+}
+
+/* ---------- state ---------- */
+const P = { session: null, profile: null, level: 'p4', scope: 'level', attempts: [], queue: [], dead: [], view: 'login', S: null, res: null, flushing: false, installEvt: null, parentOK: false, recLevel: null, fc: null, fails: 0, lockUntil: 0 };
+
+/* ---------- Supabase over plain fetch (no library = no dependency to update) ---------- */
+async function http(path, o) {
+  o = o || {}; const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), o.timeout || 15000);
+  try {
+    const h = Object.assign({ apikey: SB_KEY, 'Content-Type': 'application/json' }, o.token ? { Authorization: 'Bearer ' + o.token } : {}, o.headers || {});
+    const r = await fetch(SB_URL + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined, signal: ctl.signal });
+    const txt = await r.text(); let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+    return { ok: r.ok, status: r.status, data };
+  } catch (e) { return { ok: false, status: 0, net: true, data: null }; } finally { clearTimeout(tm); }
+}
+const emailFor = n => 'prb.' + slug(n) + '@prb-learner.app';
+const pwFor = pin => 'prb-' + pin + '-sg';
+function saveSession(d, name) {
+  P.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600), uid: (d.user && d.user.id) || (P.session && P.session.uid), name: name || (P.session && P.session.name) || '' };
+  LS.set(K.sess, P.session);
+}
+async function refreshTok() {
+  if (!P.session || !P.session.refresh_token) return false;
+  const r = await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: P.session.refresh_token } });
+  if (r.ok && r.data && r.data.access_token) { saveSession(r.data); return true; }
+  if (r.status === 400 || r.status === 401) { P.session.expired = true; LS.set(K.sess, P.session); }
+  return false;
+}
+async function rest(path, o) {
+  if (!P.session || P.session.expired) return { ok: false, status: 401, authFail: true };
+  if (P.session.expires_at - 60 < Date.now() / 1000) await refreshTok();
+  if (!P.session || P.session.expired) return { ok: false, status: 401, authFail: true };
+  let r = await http('/rest/v1/' + path, Object.assign({}, o, { token: P.session.access_token }));
+  if (r.status === 401 && await refreshTok()) r = await http('/rest/v1/' + path, Object.assign({}, o, { token: P.session.access_token }));
+  if (r.status === 401) r.authFail = true;
+  return r;
+}
+
+/* ---------- local stores + offline queue ---------- */
+const uid = () => P.session && P.session.uid;
+const saveQueue = () => LS.set(K.q(uid()), P.queue);
+const saveCache = () => LS.set(K.c(uid()), P.attempts);
+const saveProf = () => LS.set(K.p(uid()), P.profile);
+const saveDead = () => LS.set(K.d(uid()), P.dead);
+function setSync() {
+  const el = $('prbSync'); if (!el) return;
+  const n = P.queue.length;
+  let t = '☁️ Disimpan';
+  if (P.session && P.session.expired) t = '🔒 Log masuk semula (' + n + ' menunggu)';
+  else if (!navigator.onLine) t = '📴 Luar talian' + (n ? ' · ' + n + ' menunggu' : '');
+  else if (n) t = '⏳ ' + n + ' menunggu';
+  el.textContent = t;
+}
+async function flushQueue() {
+  if (P.flushing || !P.session || P.session.expired || !CONFIGURED) { setSync(); return; }
+  if (!navigator.onLine) { setSync(); return; }
+  P.flushing = true;
+  try {
+    while (P.queue.length) {
+      const it = P.queue[0]; let r;
+      if (it.t === 'attempt') r = await rest('prb_attempts?on_conflict=user_id,client_id', { method: 'POST', body: [it.row], headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+      else if (it.t === 'profile') r = await rest('prb_profiles?user_id=eq.' + uid(), { method: 'PATCH', body: it.patch, headers: { Prefer: 'return=minimal' } });
+      else if (it.t === 'profile_new') r = await rest('prb_profiles?on_conflict=user_id', { method: 'POST', body: [it.row], headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+      else { P.queue.shift(); continue; }
+      if (r.ok) { P.queue.shift(); saveQueue(); }
+      else if (r.net || r.authFail || r.status >= 500 || r.status === 429) break;
+      else { it.err = r.status; P.dead.push(it); P.queue.shift(); saveQueue(); saveDead(); }
+    }
+  } finally { P.flushing = false; setSync(); }
+}
+function queueProfile(patch) {
+  Object.assign(P.profile, patch); saveProf();
+  const ex = P.queue.find(i => i.t === 'profile');
+  const pn = P.queue.find(i => i.t === 'profile_new');
+  if (pn) Object.assign(pn.row, patch); else if (ex) Object.assign(ex.patch, patch); else P.queue.push({ t: 'profile', patch: Object.assign({}, patch) });
+  saveQueue(); flushQueue();
+}
+async function pullAll() {
+  if (!CONFIGURED || !P.session || P.session.expired || !navigator.onLine) return false;
+  const pr = await rest('prb_profiles?select=*');
+  if (pr.ok && Array.isArray(pr.data)) {
+    if (pr.data[0]) { const keepPending = P.queue.find(i => i.t === 'profile'); P.profile = Object.assign({}, pr.data[0], keepPending ? keepPending.patch : {}); saveProf(); }
+    else if (P.profile) { P.queue.unshift({ t: 'profile_new', row: { display_name: P.profile.display_name, level: P.profile.level, daily_goal: P.profile.daily_goal || 10 } }); saveQueue(); }
+  }
+  let all = [], fail = false;
+  for (let off = 0; off < 20000; off += 1000) {
+    const r = await rest('prb_attempts?select=*&order=finished_at.asc', { headers: { 'Range-Unit': 'items', Range: off + '-' + (off + 999) } });
+    if (!r.ok || !Array.isArray(r.data)) { fail = true; break; }
+    all = all.concat(r.data); if (r.data.length < 1000) break;
+  }
+  if (!fail) {
+    const m = new Map(); all.forEach(a => m.set(a.client_id, a));
+    P.queue.filter(i => i.t === 'attempt').forEach(i => { if (!m.has(i.row.client_id)) m.set(i.row.client_id, i.row); });
+    P.attempts = Array.from(m.values()).sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at)); saveCache();
+  }
+  return !fail;
+}
+function addAttempt(row) {
+  P.attempts.push(row); saveCache();
+  P.queue.push({ t: 'attempt', row }); saveQueue(); flushQueue();
+}
+
+/* ---------- derived stats ---------- */
+function lvAttempts(lv) { return P.attempts.filter(a => a.level === lv); }
+function streakInfo() {
+  const days = new Set(P.attempts.map(a => sgDay(a.finished_at)));
+  let d = new Date(sgDay(new Date()) + 'T00:00:00Z'), n = 0;
+  if (!days.has(d.toISOString().slice(0, 10))) d = new Date(d.getTime() - 864e5);
+  while (days.has(d.toISOString().slice(0, 10))) { n++; d = new Date(d.getTime() - 864e5); }
+  return n;
+}
+function todayDone() { const t = sgDay(new Date()); return P.attempts.filter(a => sgDay(a.finished_at) === t).reduce((s, a) => s + a.total, 0); }
+function itemsOf(list) { const o = []; list.forEach(a => (a.details || []).forEach(i => o.push(Object.assign({ at: a.finished_at, mode: a.mode }, i)))); return o; }
+function weakIds(lv) {
+  const last = {}; itemsOf(lvAttempts(lv).slice().sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at))).forEach(i => { last[i.id] = i.ok; });
+  return Object.keys(last).filter(k => !last[k]).map(Number).filter(id => byId(id));
+}
+function computeBadges() {
+  const A = P.attempts, tot = A.reduce((s, a) => s + a.total, 0), st = streakInfo();
+  const okIds = new Set(itemsOf(A).filter(i => i.ok).map(i => i.id));
+  const big = A.filter(a => a.total >= 10);
+  const retryUp = A.some(a => a.is_retry && A.some(o => o.client_id === a.retry_of && a.score_pct > o.score_pct));
+  return [
+    { i: '🌱', l: 'Langkah Pertama', d: 'Siap 1 percubaan', g: A.length >= 1 },
+    { i: '🔥', l: 'Streak 3 Hari', d: '3 hari berturut-turut', g: st >= 3 },
+    { i: '🌋', l: 'Streak 7 Hari', d: '7 hari berturut-turut', g: st >= 7 },
+    { i: '🏆', l: 'Streak 14 Hari', d: '14 hari berturut-turut', g: st >= 14 },
+    { i: '📚', l: '100 Soalan', d: 'Jawab 100 soalan', g: tot >= 100 },
+    { i: '🎓', l: '500 Soalan', d: 'Jawab 500 soalan', g: tot >= 500 },
+    { i: '🎯', l: 'Skor AL1', d: '90%+ (10 soalan ke atas)', g: big.some(a => a.score_pct >= 90) },
+    { i: '💯', l: 'Markah Penuh', d: '100% (10 soalan ke atas)', g: big.some(a => a.score_pct >= 100) },
+    { i: '⚡', l: 'Pantas & Tepat', d: 'Purata bawah 8s, 80%+', g: big.some(a => a.avg_ms > 0 && a.avg_ms < 8000 && a.score_pct >= 80) },
+    { i: '📝', l: 'Juara Mock', d: 'Ujian Mock AL3 atau lebih baik', g: A.some(a => a.mode === 'mock' && a.al <= 3) },
+    { i: '🔁', l: 'Tekad', d: 'Cuba semula & skor naik', g: retryUp },
+    { i: '🧭', l: 'Penjelajah', d: '30 peribahasa dijawab betul', g: okIds.size >= 30 }
+  ];
+}
+
+/* ---------- question builders ---------- */
+function words(x) { return x.idiom.split(/\s+/).filter(w => w.length > 3); }
+function conf(a, b) { return CONF.some(g => g.includes(a.id) && g.includes(b.id)) || words(a).some(w => words(b).includes(w)); }
+function pickD(t, pool, n, extraFilter) {
+  const ok = x => x.id !== t.id && !conf(t, x) && (!extraFilter || extraFilter(x));
+  let out = shuffle(pool.filter(ok)).slice(0, n);
+  if (out.length < n) out = out.concat(shuffle(ALL.filter(x => ok(x) && !out.includes(x))).slice(0, n - out.length));
+  return out;
+}
+const CONN = /^(bagai|bak|ibarat|persis|seperti)$/i, CONN_ID = /^(bagai|seperti|bak|ibarat)\s/i;
+const connBefore = s => { const m = s.match(/(\S+)\s+________/); return m && CONN.test(m[1]) ? m : null; };
+function fill(scn, idiom) { let s = scn; const m = connBefore(s); if (m && CONN_ID.test(idiom)) s = s.replace(m[0], '________'); return s.replace('________', idiom); }
+function mkMakna(t, pool) { return { k: 'makna', id: t.id, prompt: t.meaning, opts: shuffle([t.idiom].concat(pickD(t, pool, 3).map(x => x.idiom))), ans: t.idiom }; }
+function mkAyat(t, pool) {
+  const tc = CONN_ID.test(t.idiom);
+  const d = pickD(t, pool, 3, x => tc || !connBefore(x.scenario));
+  const ans = fill(t.scenario, t.idiom);
+  return { k: 'ayat', id: t.id, idiom: t.idiom, opts: shuffle([ans].concat(d.map(x => fill(x.scenario, t.idiom)))), ans };
+}
+function mkJenis(t, pool, form) {
+  const T = typeOf(t.id);
+  if (form === 'i2t') return { k: 'jenis', f: 'i2t', id: t.id, prompt: t.idiom, opts: shuffle([T].concat(shuffle(TYPES.filter(x => x !== T)).slice(0, 3))), ans: T };
+  const d = shuffle(ALL.filter(x => typeOf(x.id) !== T && !conf(t, x))).slice(0, 3);
+  return { k: 'jenis', f: 't2i', id: t.id, prompt: 'Yang manakah ialah ' + T + '?', opts: shuffle([t.idiom].concat(d.map(x => x.idiom))), ans: t.idiom };
+}
+function mkPadan(ts) {
+  return { k: 'padan', ids: ts.map(t => t.id), left: shuffle(ts.map(t => t.idiom)), right: shuffle(ts.map(t => t.meaning)), map: Object.fromEntries(ts.map(t => [t.idiom, t.meaning])), st: { sel: null, done: {}, first: {}, t: 0 } };
+}
+function build(def, level, scope) {
+  const pool = poolOf(level, scope).slice(); def.forEach(d => (d.ids || [d.id]).forEach(id => { const t = byId(id); if (t && !pool.includes(t)) pool.push(t); }));
+  return def.map(d => {
+    if (d.k === 'padan') return mkPadan(d.ids.map(byId));
+    const t = byId(d.id);
+    return d.k === 'makna' ? mkMakna(t, pool) : d.k === 'ayat' ? mkAyat(t, pool) : mkJenis(t, pool, d.f);
+  });
+}
+function makeDef(ids, kinds, opts) {
+  opts = opts || {}; const def = []; const q = shuffle(ids); let padLeft = opts.maxPadan == null ? 0 : opts.maxPadan;
+  while (kinds.includes('padan') && padLeft > 0 && q.length >= 4) { def.push({ k: 'padan', ids: q.splice(0, 4) }); padLeft--; }
+  const single = kinds.filter(k => k !== 'padan');
+  if (!single.length) return shuffle(def);
+  q.forEach(id => {
+    const k = single[Math.floor(Math.random() * single.length)];
+    if (k === 'jenis') def.push({ k, id, f: ((opts.level === 'p5' || opts.level === 'p6' || opts.scope === 'all') && Math.random() < .5) ? 'i2t' : 't2i' });
+    else def.push({ k, id });
+  });
+  return shuffle(def);
+}
+const defSize = d => d.k === 'padan' ? 4 : 1;
+function newSet(mode, level, scope) {
+  const pool = poolOf(level, scope), ids = shuffle(pool.map(x => x.id));
+  const o = { level, scope };
+  if (mode === 'rawak') return makeDef(ids.slice(0, 12), ['makna', 'ayat', 'jenis', 'padan'], Object.assign({ maxPadan: 1 }, o));
+  if (mode === 'mock') return makeDef(ids.slice(0, MOCK_N), ['makna', 'ayat', 'jenis', 'padan'], Object.assign({ maxPadan: 1 }, o));
+  if (mode === 'padan') return makeDef(ids.slice(0, 12), ['padan'], { maxPadan: 3 });
+  return makeDef(ids.slice(0, 10), [mode], o);
+}
+
+/* ---------- quiz session ---------- */
+function startSession(mode, defOverride, retryOf) {
+  const level = P.level, scope = P.scope;
+  let def = defOverride;
+  if (!def) {
+    if (mode === 'betulkan') {
+      const w = weakIds(level).slice(0, 16);
+      if (!w.length) { toast('Tiada kesilapan untuk dibetulkan 🎉'); return show('hub'); }
+      def = makeDef(w, ['makna', 'ayat', 'jenis', 'padan'], { maxPadan: w.length >= 8 ? 1 : 0, level, scope });
+    } else def = newSet(mode, level, scope);
+  }
+  const steps = build(def, level, scope), total = def.reduce((s, d) => s + defSize(d), 0);
+  P.S = { mode, level, scope, def, steps, si: 0, items: [], total, startedAt: Date.now(), t0: Date.now(), retryOf: retryOf || null, deadline: mode === 'mock' ? Date.now() + MOCK_SEC * 1000 : 0, chosen: null };
+  saveSess(); show('quiz');
+}
+const saveSess = () => { if (P.S && uid()) LS.set(K.s(uid()), P.S); };
+function clearSess() { P.S = null; if (uid()) LS.del(K.s(uid())); }
+function addItem(S, t, kind, chosen, ans, ok, ms) {
+  S.items.push({ id: t.id, kind, jenis: typeOf(t.id), chosen: chosen == null ? null : String(chosen).slice(0, 400), answer: String(ans).slice(0, 400), ok: ok ? 1 : 0, ms: Math.max(0, Math.min(300000, Math.round(ms))) });
+}
+function answerSingle(opt) {
+  const S = P.S, st = S.steps[S.si]; if (S.chosen != null) return;
+  const ok = opt === st.ans, ms = Date.now() - S.t0;
+  addItem(S, byId(st.id), st.k === 'jenis' ? 'jenis' : st.k, opt, st.ans, ok, ms);
+  S.chosen = opt; S.lastOk = ok; S.lastMs = ms; saveSess();
+  if (S.mode === 'mock') { renderQuiz(); setTimeout(() => { if (P.S === S && S.chosen === opt) nextStep(); }, 350); } else renderQuiz();
+}
+function tapPadan(side, text) {
+  const S = P.S, st = S.steps[S.si], p = st.st, mock = S.mode === 'mock';
+  if (side === 'L') { if (p.done[text]) return; p.sel = text; return renderQuiz(); }
+  if (!p.sel) return toast('Pilih peribahasa dahulu 👈');
+  if (Object.values(p.done).includes(text)) return;
+  const idm = p.sel, ok = st.map[idm] === text, now = Date.now(), ms = now - (p.t || S.t0);
+  const t = ALL.find(x => x.idiom === idm);
+  if (!(idm in p.first)) { p.first[idm] = ok; addItem(S, t, 'padan', text, st.map[idm], ok, ms); p.t = now; }
+  if (ok || mock) { p.done[idm] = text; p.sel = null; p.bad = null; }
+  else { p.bad = text; }
+  saveSess(); renderQuiz();
+  if (Object.keys(p.done).length === st.left.length) { S.lastOk = Object.values(p.first).every(Boolean); S.chosen = '__padan__'; saveSess(); if (mock) nextStep(); else renderQuiz(); }
+}
+function nextStep() {
+  const S = P.S; S.si++; S.chosen = null; S.t0 = Date.now();
+  if (S.si >= S.steps.length) return finishSession(false);
+  saveSess(); renderQuiz();
+}
+function finishSession(timedOut) {
+  const S = P.S; if (!S) return;
+  if (timedOut) {
+    S.steps.slice(S.si).forEach(st => {
+      if (st.k === 'padan') st.left.forEach(idm => { if (!(idm in st.st.first)) addItem(S, ALL.find(x => x.idiom === idm), 'padan', null, st.map[idm], false, 0); });
+      else if (!(S.si === S.steps.indexOf(st) && S.chosen != null)) addItem(S, byId(st.id), st.k, null, st.ans, false, 0);
+    });
+  }
+  const total = S.total, correct = S.items.filter(i => i.ok).length, pct = Math.round(correct / total * 10000) / 100;
+  const sumMs = S.items.reduce((s, i) => s + i.ms, 0), answered = S.items.filter(i => i.chosen != null).length || 1;
+  const row = { client_id: uuid(), level: S.level, mode: S.mode, scope: S.scope, started_at: new Date(S.startedAt).toISOString(), finished_at: new Date().toISOString(), total, correct, score_pct: pct, al: alFromPct(pct), duration_sec: Math.round(sumMs / 1000), avg_ms: Math.round(sumMs / answered), is_retry: !!S.retryOf, retry_of: S.retryOf || null, timed_out: !!timedOut, details: S.items };
+  addAttempt(row);
+  P.res = { row, def: S.def };
+  clearSess(); show('result');
+}
+
+/* ---------- hooks on the ORIGINAL quiz (wrap only; original code unchanged) ---------- */
+const O = { items: [], t0: Date.now(), retryOf: null, nextRetryOf: null, lastRoot: null, saved: false, start: Date.now() };
+(function hookOriginal() {
+  const rq = window.renderQuestion, hs = window.handleSelectAnswer, sc = window.showCompletionModal, cc = window.closeCompletionModal;
+  if (!rq || !hs || !sc || !cc) return;
+  window.renderQuestion = function () {
+    rq.apply(this, arguments);
+    try { if (currentIndex < currentQuestions.length) { O.t0 = Date.now() - (isBrakeActive ? 3000 : 0); if (currentIndex === 0) { O.items = []; O.saved = false; O.start = Date.now(); O.retryOf = O.nextRetryOf; O.nextRetryOf = null; } } } catch (e) {}
+  };
+  window.handleSelectAnswer = function (sel, qd) {
+    try { if (O.items.length === currentIndex) addItem(O, qd, 'asal', sel, qd.idiom, sel === qd.idiom, Date.now() - O.t0); } catch (e) {}
+    return hs.apply(this, arguments);
+  };
+  window.showCompletionModal = function () {
+    sc.apply(this, arguments);
+    try {
+      if (O.saved || !O.items.length || !P.session) return; O.saved = true;
+      const total = O.items.length, correct = O.items.filter(i => i.ok).length, pct = Math.round(correct / total * 10000) / 100, sumMs = O.items.reduce((s, i) => s + i.ms, 0);
+      const row = { client_id: uuid(), level: P.level, mode: 'asal', scope: currentLevel === 'mixed' ? 'all' : 'level', started_at: new Date(O.start).toISOString(), finished_at: new Date().toISOString(), total, correct, score_pct: pct, al: alFromPct(pct), duration_sec: Math.round(sumMs / 1000), avg_ms: Math.round(sumMs / total), is_retry: !!O.retryOf, retry_of: O.retryOf || null, timed_out: false, details: O.items.slice() };
+      O.lastRoot = O.retryOf || row.client_id; addAttempt(row); toast('✅ Skor disimpan: ' + correct + '/' + total + ' (AL' + row.al + ' anggaran)');
+    } catch (e) { console.warn(e); }
+  };
+  window.closeCompletionModal = function (repeatSame) { O.nextRetryOf = repeatSame ? O.lastRoot : null; return cc.apply(this, arguments); };
+})();
+
+/* ---------- views ---------- */
+const V = () => $('prbView');
+function show(view) {
+  P.view = view;
+  document.querySelectorAll('#prbNav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (view === 'quiz' && b.dataset.go === 'hub')));
+  if (view === 'asal') { V().style.display = 'none'; clearInterval(show.tm); return; }
+  V().style.display = 'block'; V().scrollTop = 0;
+  clearInterval(show.tm);
+  ({ hub: renderHub, quiz: renderQuiz, result: renderResult, records: renderRecords, flash: renderFlash, parent: renderParent })[view]();
+}
+const topBar = t => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><div><div class="prb-h" style="margin:0">${t}</div><div class="prb-sub">${esc(P.profile ? P.profile.display_name : '')} · ${LVN[P.level]}</div></div><span id="prbSync" class="prb-sync"></span></div>`;
+const alNote = () => `<ul class="prb-ul"><li>AL ialah <b>anggaran sahaja</b> – bukan gred rasmi MOE / PSLE.</li>${(P.level === 'p3' || P.level === 'p4') ? '<li>Darjah 3 &amp; 4: AL untuk <b>rujukan sahaja</b> (AL sebenar bermula di PSLE Darjah 6).</li>' : ''}<li>Band: AL1 90%+ · AL2 85–89 · AL3 80–84 · AL4 75–79 · AL5 65–74 · AL6 45–64 · AL7 20–44 · AL8 bawah 20.</li></ul>`;
+
+function renderHub() {
+  const st = streakInfo(), done = todayDone(), goal = (P.profile && P.profile.daily_goal) || 10, pc = Math.min(100, Math.round(done / goal * 100));
+  const saved = uid() && LS.get(K.s(uid()), null), bd = computeBadges(), got = bd.filter(b => b.g).length;
+  V().innerHTML = `<div class="prb-wrap">${topBar('🏠 Pusat Latihan')}
+  <div class="prb-card"><div class="prb-h">Tahap &amp; Skop</div>
+    <div>${LV.map(l => `<button class="prb-btn ${P.level === l ? 'sel' : ''}" data-act="lvl" data-v="${l}">${LVN[l]}</button>`).join('')}</div>
+    <div style="margin-top:4px"><button class="prb-btn ${P.scope === 'level' ? 'sel' : ''}" data-act="scope" data-v="level">Soalan tahap saya (${poolOf(P.level, 'level').length})</button><button class="prb-btn ${P.scope === 'all' ? 'sel' : ''}" data-act="scope" data-v="all">Semua 60</button></div>
+    <ul class="prb-ul"><li>Rekod setiap tahap disimpan berasingan.</li><li>Darjah 3 &amp; 4 berkongsi 30 simpulan bahasa; Darjah 5 &amp; 6 berkongsi 30 peribahasa.</li></ul></div>
+  <div class="prb-card"><div class="prb-grid"><div><div class="prb-sub">🔥 Streak</div><div class="prb-h" style="margin:0">${st} hari</div></div><div><div class="prb-sub">🎯 Sasaran harian: ${done}/${goal} soalan</div><div class="prb-bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div><div><div class="prb-sub">🏅 Lencana</div><div class="prb-h" style="margin:0">${got}/${bd.length}</div></div></div></div>
+  ${saved ? `<div class="prb-card" style="border-color:#fcd34d;background:#fffbeb"><b>Sesi belum siap</b> – ${esc(MODE_LBL[saved.mode] || saved.mode)} (${saved.items.length}/${saved.total} soalan)<br><button class="prb-btn pri" data-act="resume">▶ Sambung</button><button class="prb-btn" data-act="dropsess">Buang sesi</button></div>` : ''}
+  <div class="prb-card"><div class="prb-h">Latihan</div>
+    <button class="prb-btn pri" data-act="start" data-v="rawak">🎲 Latihan Rawak (12) – semua jenis</button>
+    <div style="margin-top:6px"><button class="prb-btn" data-act="start" data-v="makna">🔤 Maksud → Peribahasa</button><button class="prb-btn" data-act="start" data-v="ayat">✍️ Ayat Betul</button><button class="prb-btn" data-act="start" data-v="padan">🧩 Padankan</button><button class="prb-btn" data-act="start" data-v="jenis">🏷️ Jenis</button></div>
+    <div style="margin-top:6px"><button class="prb-btn warn" data-act="mock">📝 Ujian Mock (20 soalan, 15 minit)</button><button class="prb-btn warn" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan (${weakIds(P.level).length})</button><button class="prb-btn" data-go2="flash">🃏 Kad Imbas</button><button class="prb-btn" data-go2="records">📊 Rekod</button></div>
+    <ul class="prb-ul"><li>Latihan asal (situasi, petunjuk, kamus) ada di butang 📖 Asal di bawah – skor turut disimpan.</li></ul></div>
+  <div class="prb-card"><div class="prb-h">🏅 Lencana</div><div class="prb-grid">${bd.map(b => `<div class="prb-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="prb-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
+  <div class="prb-card"><div class="prb-h">🏷️ Jenis Peribahasa</div>${TYPES.map(t => `<div style="margin-bottom:8px"><span class="prb-chip">${t}</span> ${esc(TYPE_INFO[t][0])}<div class="prb-sub">${esc(TYPE_INFO[t][1])} · contoh: <i>${esc(TYPE_INFO[t][2])}</i></div></div>`).join('')}
+    <ul class="prb-ul"><li>Jenis bagi 60 peribahasa ialah pengelasan cadangan – semak dengan senarai MOE.</li></ul></div>
+  <div class="prb-card"><div class="prb-h">Akaun</div><button class="prb-btn" data-act="install" id="prbInstall">📲 Pasang di skrin utama</button><button class="prb-btn" data-act="logout">🚪 Log keluar</button>
+    <ul class="prb-ul"><li>Android/Chrome: tekan butang Pasang, atau menu ⋮ → Install app.</li><li>iPhone/iPad (Safari): butang Kongsi → Add to Home Screen.</li></ul>${alNote()}</div></div>`;
+  setSync();
+}
+
+function renderQuiz() {
+  const S = P.S; if (!S) return show('hub');
+  if (S.deadline && Date.now() >= S.deadline) return finishSession(true);
+  const st = S.steps[S.si], done = S.items.length, mock = S.mode === 'mock', pc = Math.round(done / S.total * 100);
+  let body = '';
+  if (st.k === 'padan') {
+    const p = st.st, locked = Object.values(p.done);
+    body = `<div class="prb-sub" style="margin-bottom:8px">Pilih peribahasa (kiri), kemudian pilih maksudnya (kanan).</div><div class="prb-two"><div><div class="prb-sub" style="margin-bottom:4px"><b>👈 Peribahasa</b></div>${st.left.map(l => `<button class="prb-opt ${p.done[l] ? (mock ? 'done' : 'ok') : p.sel === l ? 'pick' : ''}" data-act="pl" data-v="${esc(l)}" ${p.done[l] ? 'disabled' : ''}>${esc(l)}</button>`).join('')}</div><div><div class="prb-sub" style="margin-bottom:4px"><b>👉 Maksud</b></div>${st.right.map(r => `<button class="prb-opt ${locked.includes(r) ? (mock ? 'done' : 'ok') : p.bad === r ? 'bad' : ''}" data-act="pr" data-v="${esc(r)}" ${locked.includes(r) ? 'disabled' : ''}>${esc(r)}</button>`).join('')}</div></div>${S.chosen === '__padan__' ? fb(st, null) : ''}`;
+  } else {
+    const ans = S.chosen != null;
+    body = `<div style="font-size:${st.k === 'jenis' && st.f === 'i2t' ? '22px' : '17px'};line-height:1.7;margin:4px 0 12px;font-weight:600">${st.k === 'ayat' ? 'Pilih ayat yang menggunakan <span style="color:#047857">“' + esc(st.idiom) + '”</span> dengan betul.' : st.k === 'makna' ? 'Apakah peribahasa yang bermaksud:<br><span style="font-weight:400">' + esc(st.prompt) + '</span>' : st.f === 'i2t' ? 'Apakah jenis peribahasa ini?<br><span style="color:#047857">' + esc(st.prompt) + '</span>' : esc(st.prompt)}</div>${st.opts.map((o, i) => {
+      let c = ''; if (ans && !mock) { if (o === st.ans) c = 'ok'; else if (o === S.chosen) c = 'bad'; } else if (ans && o === S.chosen) c = 'pick';
+      return `<button class="prb-opt ${c}" data-act="ans" data-i="${i}" ${ans ? 'disabled' : ''}><b style="color:#64748b">${'ABCD'[i]}.</b> ${esc(o)}</button>`;
+    }).join('')}${ans && !mock ? fb(st, S.lastOk) : ''}`;
+  }
+  V().innerHTML = `<div class="prb-wrap">${topBar(esc(MODE_LBL[S.mode]))}<div class="prb-card"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px"><span class="prb-chip">${KIND_LBL[st.k]}</span><span><b>${Math.min(done + 1, S.total)}</b> / ${S.total}${mock ? ' · ⏱ <b id="prbClock"></b>' : ''}</span></div><div class="prb-bar" style="margin-bottom:12px"><i style="width:${pc}%"></i></div>${body}</div></div>`;
+  setSync(); if (mock) tickClock();
+}
+function fb(st, ok) {
+  const ids = st.ids || [st.id], S = P.S;
+  const nx = `<button class="prb-btn pri" data-act="next">${S.si + 1 >= S.steps.length ? 'Lihat Keputusan ➔' : 'Soalan Seterusnya ➔'}</button>`;
+  const rows = ids.map(id => { const t = byId(id); return `<div style="margin-bottom:8px"><b>${esc(t.idiom)}</b> <span class="prb-chip sky">${esc(typeOf(id))}</span> <button class="prb-btn" style="padding:2px 8px" data-act="say" data-v="${esc(t.idiom)}">🔊</button><br>Maksud: ${esc(t.meaning)}<br><i style="color:#075985">${esc(t.meaningEn)}</i><br><span class="prb-sub">Contoh: ${esc(fill(t.scenario, t.idiom))}</span></div>`; }).join('');
+  const head = st.k === 'padan' ? (ok ? '✅ Semua padanan betul pada percubaan pertama!' : '💡 Ada padanan yang salah – ulang kaji di bawah.') : (ok ? '✅ Tahniah, tepat sekali!' : '💡 Belum tepat – jawapan betul ditunjukkan.');
+  return `<div class="prb-card" style="margin:12px 0 0;background:${ok ? '#ecfdf5' : '#fffbeb'}"><div style="font-weight:700;margin-bottom:6px">${head}${st.k !== 'padan' ? ` <span class="prb-sub">· ${(P.S.lastMs / 1000).toFixed(1)}s</span>` : ''}</div>${rows}${nx}</div>`;
+}
+function tickClock() {
+  clearInterval(show.tm);
+  const f = () => { const S = P.S; if (!S || P.view !== 'quiz') return clearInterval(show.tm); const left = Math.max(0, Math.round((S.deadline - Date.now()) / 1000)); const c = $('prbClock'); if (c) c.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); if (left <= 0) { clearInterval(show.tm); finishSession(true); } };
+  f(); show.tm = setInterval(f, 500);
+}
+
+function reviewRows(items) {
+  return `<table class="prb-tbl"><tr><th></th><th>Peribahasa</th><th>Jawapan anda</th><th>Betul</th><th>Masa</th></tr>${(items || []).map(i => { const t = byId(i.id); return `<tr><td>${i.ok ? '✅' : '❌'}</td><td>${esc(t ? t.idiom : i.id)}<br><span class="prb-chip sky">${esc(i.jenis || '')}</span></td><td>${esc(i.chosen == null ? '(tiada)' : i.chosen)}</td><td>${i.ok ? '' : esc(i.answer)}</td><td>${(i.ms / 1000).toFixed(1)}s</td></tr>`; }).join('')}</table>`;
+}
+function renderResult() {
+  const r = P.res; if (!r) return show('hub'); const a = r.row;
+  const orig = a.is_retry ? P.attempts.find(x => x.client_id === a.retry_of) : null;
+  V().innerHTML = `<div class="prb-wrap">${topBar('🎉 Keputusan')}<div class="prb-card" style="text-align:center"><div class="prb-sub">${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' · cuba semula' : ''}${a.timed_out ? ' · masa tamat' : ''}</div><div style="font-size:40px;font-weight:800;color:#047857">${a.correct}/${a.total}</div><div style="font-size:18px">${a.score_pct}% ${alChip(a.al)} <span class="prb-sub">(anggaran${P.level === 'p3' || P.level === 'p4' ? ', rujukan sahaja' : ''})</span></div><div class="prb-sub" style="margin-top:6px">Purata ${(a.avg_ms / 1000).toFixed(1)}s / soalan · jumlah ${Math.floor(a.duration_sec / 60)}m ${a.duration_sec % 60}s</div>${orig ? `<div class="prb-chip amb" style="margin-top:8px">Skor asal kekal: ${orig.correct}/${orig.total} (AL${orig.al})</div>` : ''}${alNote()}
+  <div style="margin-top:10px"><button class="prb-btn pri" data-act="retry">↻ Cuba Lagi (soalan sama)</button><button class="prb-btn" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan</button><button class="prb-btn" data-go2="records">📊 Rekod</button><button class="prb-btn" data-go2="hub">🏠 Pusat</button></div></div>
+  <div class="prb-card"><div class="prb-h">Semakan</div>${reviewRows(a.details)}</div></div>`;
+  setSync();
+}
+
+function renderRecords() {
+  const lv = P.recLevel || P.level, A = lvAttempts(lv).slice().sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at));
+  const its = itemsOf(A), n = A.length;
+  const best = n ? Math.max.apply(null, A.map(a => a.score_pct)) : 0, avgMs = its.length ? Math.round(its.reduce((s, i) => s + i.ms, 0) / its.length) : 0;
+  V().innerHTML = `<div class="prb-wrap">${topBar('📊 Rekod')}<div class="prb-card">${LV.map(l => `<button class="prb-btn ${l === lv ? 'sel' : ''}" data-act="reclv" data-v="${l}">${LVN[l]} (${lvAttempts(l).length})</button>`).join('')}<button class="prb-btn" data-act="refresh">⟳ Muat semula</button>
+  <div class="prb-grid" style="margin-top:8px"><div><div class="prb-sub">Percubaan</div><b>${n}</b></div><div><div class="prb-sub">Terbaik</div><b>${best}%</b></div><div><div class="prb-sub">AL terkini (anggaran)</div><b>${n ? alChip(A[n - 1].al) : '-'}</b></div><div><div class="prb-sub">Purata masa/soalan</div><b>${(avgMs / 1000).toFixed(1)}s</b></div></div>${alNote()}</div>
+  <div class="prb-card"><div class="prb-h">📈 Graf AL (anggaran) – ${LVN[lv]}</div>${n ? trend(A) : '<div class="prb-sub">Belum ada percubaan di tahap ini.</div>'}</div>
+  ${weakHtml(its)}
+  <div class="prb-card"><div class="prb-h">Semua Percubaan</div>${n ? `<table class="prb-tbl"><tr><th>Tarikh</th><th>Mod</th><th>Skor</th><th>AL</th><th>Masa</th></tr>${A.slice().reverse().map(a => `<tr class="prb-click" data-act="det" data-v="${esc(a.client_id)}"><td>${fmtDT(a.finished_at)}</td><td>${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' ↻' : ''}${a.timed_out ? ' ⏱' : ''}</td><td>${a.correct}/${a.total} (${a.score_pct}%)</td><td>${alChip(a.al)}</td><td>${(a.avg_ms / 1000).toFixed(1)}s</td></tr><tr id="det_${esc(a.client_id)}" style="display:none"><td colspan="5">${reviewRows(a.details)}${a.is_retry ? '<div class="prb-sub">↻ Cuba semula – skor asal kekal dalam rekod.</div>' : ''}</td></tr>`).join('')}</table>` : '<div class="prb-sub">Tiada rekod.</div>'}</div></div>`;
+  setSync();
+}
+function trend(A) {
+  const W = 640, H = 220, L = 34, R = 12, T = 12, B = 26, m = A.slice(-40), x = i => L + (m.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (m.length - 1)), y = al => T + (al - 1) * (H - T - B) / 7;
+  let g = ''; for (let al = 1; al <= 8; al++) g += `<line x1="${L}" x2="${W - R}" y1="${y(al)}" y2="${y(al)}" stroke="#e2e8f0"/><text x="4" y="${y(al) + 4}" font-size="11" fill="#64748b">AL${al}</text>`;
+  const pts = m.map((a, i) => x(i) + ',' + y(a.al)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Graf AL anggaran mengikut percubaan">${g}<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${pts}"/>${m.map((a, i) => `<circle cx="${x(i)}" cy="${y(a.al)}" r="5" fill="${a.is_retry ? '#fff' : AL_COL[a.al]}" stroke="${AL_COL[a.al]}" stroke-width="2.5"><title>${fmtDT(a.finished_at)} · ${a.score_pct}% · AL${a.al}${a.is_retry ? ' (cuba semula)' : ''}</title></circle>`).join('')}<text x="${L}" y="${H - 6}" font-size="10" fill="#64748b">Lama</text><text x="${W - R}" y="${H - 6}" font-size="10" fill="#64748b" text-anchor="end">Terkini</text></svg><div class="prb-sub">AL1 di atas = terbaik. Bulatan kosong = cuba semula. Anggaran sahaja, bukan gred rasmi.</div>`;
+}
+function weakHtml(its) {
+  if (!its.length) return '';
+  const grp = (key, name) => { const m = {}; its.forEach(i => { const k = key(i); (m[k] = m[k] || { n: 0, ok: 0 }); m[k].n++; m[k].ok += i.ok ? 1 : 0; }); return Object.keys(m).map(k => ({ k, n: m[k].n, p: Math.round(m[k].ok / m[k].n * 100) })).sort((a, b) => a.p - b.p); };
+  const bar = r => `<div style="margin-bottom:6px;font-size:12.5px"><div style="display:flex;justify-content:space-between"><span>${esc(r.k)}</span><span>${r.p}% (${r.n})</span></div><div class="prb-bar"><i style="width:${r.p}%;${r.p < 60 ? 'background:#f43f5e' : ''}"></i></div></div>`;
+  const wk = {}; its.forEach(i => { if (!wk[i.id]) wk[i.id] = { n: 0, bad: 0 }; wk[i.id].n++; wk[i.id].bad += i.ok ? 0 : 1; });
+  const worst = Object.keys(wk).filter(k => wk[k].bad).sort((a, b) => wk[b].bad / wk[b].n - wk[a].bad / wk[a].n || wk[b].bad - wk[a].bad).slice(0, 8);
+  return `<div class="prb-card"><div class="prb-h">🎯 Perlu Diperbaiki</div><div class="prb-two"><div><b style="font-size:13px">Mengikut jenis peribahasa</b>${grp(i => i.jenis || typeOf(i.id)).map(bar).join('')}</div><div><b style="font-size:13px">Mengikut jenis soalan</b>${grp(i => KIND_LBL[i.kind] || i.kind).map(bar).join('')}</div></div>
+  <b style="font-size:13px">Peribahasa paling lemah</b>${worst.length ? `<ul class="prb-ul">${worst.map(id => { const t = byId(+id); return `<li>${esc(t ? t.idiom : id)} – salah ${wk[id].bad} / ${wk[id].n} <span class="prb-chip sky">${esc(typeOf(+id))}</span></li>`; }).join('')}</ul>` : '<div class="prb-sub">Tiada lagi – bagus! 🎉</div>'}</div>`;
+}
+
+function renderFlash() {
+  if (!P.fc) { const pool = poolOf(P.level, P.scope); P.fc = { deck: shuffle(pool.map(x => x.id)), i: 0, flip: false, unk: [] }; }
+  const F = P.fc, id = F.deck[F.i];
+  if (id == null) { V().innerHTML = `<div class="prb-wrap">${topBar('🃏 Kad Imbas')}<div class="prb-card"><div class="prb-h">Selesai! 🎉</div>${F.unk.length ? `<button class="prb-btn pri" data-act="fcagain">Ulang ${F.unk.length} kad “belum tahu”</button>` : '<div>Semua kad sudah diketahui.</div>'}<button class="prb-btn" data-act="fcnew">Kad baharu</button><button class="prb-btn" data-go2="hub">🏠 Pusat</button></div></div>`; return setSync(); }
+  const t = byId(id);
+  V().innerHTML = `<div class="prb-wrap">${topBar('🃏 Kad Imbas')}<div class="prb-sub" style="margin-bottom:6px">Kad ${F.i + 1} / ${F.deck.length} · tidak dikira dalam skor</div><div class="prb-card prb-flip" data-act="flip">${F.flip ? `<div style="font-size:15px;text-align:left;width:100%"><b style="font-size:19px">${esc(t.idiom)}</b> <span class="prb-chip sky">${esc(typeOf(id))}</span><br>Maksud: ${esc(t.meaning)}<br><i style="color:#075985">${esc(t.meaningEn)}</i><br><span class="prb-sub">Contoh: ${esc(fill(t.scenario, t.idiom))}</span></div>` : `<div style="font-size:28px;font-weight:700">${esc(t.idiom)}</div><div class="prb-sub">Ketuk untuk lihat maksud</div>`}</div>
+  <button class="prb-btn" data-act="say" data-v="${esc(t.idiom)}">🔊 Sebut</button><button class="prb-btn pri" data-act="fcknow">✅ Tahu</button><button class="prb-btn warn" data-act="fcunk">🔁 Belum tahu</button></div>`;
+  setSync();
+}
+
+/* ---------- parent view ---------- */
+async function renderParent() {
+  const pr = P.profile || {};
+  if (!P.parentOK) {
+    V().innerHTML = `<div class="prb-wrap">${topBar('👪 Pandangan Ibu Bapa')}<div class="prb-card"><div class="prb-h">${pr.parent_pin_hash ? 'Masukkan PIN ibu bapa' : 'Tetapkan PIN ibu bapa (4–6 digit)'}</div><input id="prbPP" class="prb-in" type="password" inputmode="numeric" maxlength="6" placeholder="PIN ibu bapa" autocomplete="off">${pr.parent_pin_hash ? '' : '<input id="prbPP2" class="prb-in" type="password" inputmode="numeric" maxlength="6" placeholder="Ulang PIN" autocomplete="off">'}<button class="prb-btn pri" data-act="pplogin">${pr.parent_pin_hash ? 'Buka' : 'Simpan PIN'}</button><div id="prbPM" class="prb-msg"></div><ul class="prb-ul"><li>PIN ini berasingan daripada PIN murid.</li><li>Ia menghalang murid membuka eksport &amp; tetapan; ia bukan keselamatan peringkat pelayan.</li></ul></div></div>`; return setSync();
+  }
+  const rows = LV.map(l => { const a = lvAttempts(l); return `<tr><td>${LVN[l]}</td><td>${a.length}</td><td>${a.length ? Math.max.apply(null, a.map(x => x.score_pct)) + '%' : '-'}</td><td>${a.length ? alChip(a[a.length - 1].al) : '-'}</td></tr>`; }).join('');
+  V().innerHTML = `<div class="prb-wrap">${topBar('👪 Pandangan Ibu Bapa')}<div class="prb-card"><div class="prb-h">Ringkasan (semua tahap)</div><table class="prb-tbl"><tr><th>Tahap</th><th>Percubaan</th><th>Terbaik</th><th>AL terkini</th></tr>${rows}</table>${alNote()}</div>
+  <div class="prb-card"><div class="prb-h">Eksport &amp; Sandaran</div><button class="prb-btn" data-act="csvA">⬇ CSV percubaan</button><button class="prb-btn" data-act="csvB">⬇ CSV jawapan</button><button class="prb-btn pri" data-act="json">⬇ Sandaran JSON</button><div style="margin-top:8px"><label class="prb-sub">Pulihkan daripada fail JSON:</label><input id="prbRestore" type="file" accept=".json,application/json" class="prb-in"></div><div id="prbPM" class="prb-msg"></div>
+  <ul class="prb-ul"><li>Pulihkan tidak menggandakan rekod (ID unik) dan hanya menambah rekod milik akaun ini.</li><li>Simpan sandaran JSON sebulan sekali.</li></ul></div>
+  <div class="prb-card"><div class="prb-h">Tetapan</div><label class="prb-sub">Sasaran harian (soalan)</label><select id="prbGoal" class="prb-in">${[5, 10, 15, 20, 30, 50].map(g => `<option ${g === (pr.daily_goal || 10) ? 'selected' : ''}>${g}</option>`).join('')}</select><button class="prb-btn" data-act="goal">Simpan sasaran</button><button class="prb-btn" data-act="ppchange">Tukar PIN ibu bapa</button><button class="prb-btn" data-act="pplock">🔒 Kunci semula</button>
+  <ul class="prb-ul"><li>Menunggu disimpan: <b>${P.queue.length}</b></li><li>Ditolak pelayan: <b>${P.dead.length}</b></li><li>Data disimpan: nama pertama/nama panggilan, tahap, skor &amp; jawapan sahaja.</li></ul></div></div>`;
+  setSync();
+}
+function csvCell(v) { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function pmsg(t, ok) { const m = $('prbPM'); if (m) { m.className = 'prb-msg ' + (ok ? 'okk' : 'err'); m.textContent = t; } }
+const safeName = () => String(P.profile.display_name).replace(/[^A-Za-z0-9]/g, '') || 'murid';
+function sanitizeRow(a) {
+  if (!a || typeof a !== 'object' || typeof a.client_id !== 'string' || a.client_id.length < 8 || a.client_id.length > 80) return null;
+  if (!LV.includes(a.level)) return null;
+  const total = Math.round(+a.total), correct = Math.round(+a.correct); if (!(total >= 1 && total <= 200 && correct >= 0 && correct <= total)) return null;
+  const s = new Date(a.started_at), f = new Date(a.finished_at); if (isNaN(s) || isNaN(f)) return null;
+  const pct = Math.round(correct / total * 10000) / 100;
+  const det = (Array.isArray(a.details) ? a.details : []).slice(0, 200).map(i => ({ id: +i.id || 0, kind: String(i.kind || '').slice(0, 12), jenis: String(i.jenis || '').slice(0, 20), chosen: i.chosen == null ? null : String(i.chosen).slice(0, 400), answer: String(i.answer || '').slice(0, 400), ok: i.ok ? 1 : 0, ms: Math.max(0, Math.min(300000, Math.round(+i.ms || 0))) }));
+  return { client_id: a.client_id, level: a.level, mode: String(a.mode || 'asal').slice(0, 20), scope: a.scope === 'all' ? 'all' : 'level', started_at: s.toISOString(), finished_at: f.toISOString(), total, correct, score_pct: pct, al: alFromPct(pct), duration_sec: Math.max(0, Math.round(+a.duration_sec || 0)), avg_ms: Math.max(0, Math.round(+a.avg_ms || 0)), is_retry: !!a.is_retry, retry_of: a.retry_of ? String(a.retry_of).slice(0, 80) : null, timed_out: !!a.timed_out, details: det };
+}
+
+/* ---------- login ---------- */
+function showLogin(msg) {
+  P.view = 'login'; $('prbNav').style.display = 'none'; V().style.display = 'none';
+  const L = $('prbLogin'); L.style.display = 'block';
+  L.innerHTML = `<div class="prb-wrap" style="max-width:420px"><div class="prb-card" style="margin-top:20px"><div style="font-size:34px;text-align:center">📚</div><div class="prb-h" style="text-align:center">Peribahasa Interaktif</div><div class="prb-sub" style="text-align:center;margin-bottom:10px">Log masuk dengan nama &amp; PIN supaya kemajuan disimpan.</div>
+  ${CONFIGURED ? '' : '<div class="prb-msg err">Supabase belum disambung. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bahagian atas fail (dalam &lt;head&gt;).</div>'}
+  <label class="prb-sub">Nama pertama / nama panggilan</label><input id="prbName" class="prb-in" maxlength="30" autocomplete="username" value="${esc(LS.get(K.last, ''))}">
+  <label class="prb-sub">PIN (4–6 digit)</label><input id="prbPin" class="prb-in" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+  <label class="prb-sub">Tahap (untuk akaun baharu)</label><select id="prbLv" class="prb-in">${LV.map(l => `<option value="${l}" ${l === 'p4' ? 'selected' : ''}>${LVN[l]}</option>`).join('')}</select>
+  <button class="prb-btn pri" data-act="login" ${CONFIGURED ? '' : 'disabled'}>Log Masuk</button><button class="prb-btn" data-act="signup" ${CONFIGURED ? '' : 'disabled'}>Daftar Akaun Baharu</button>
+  <div id="prbLM" class="prb-msg ${msg ? 'err' : ''}">${esc(msg || '')}</div>
+  <ul class="prb-ul"><li>Guna nama pertama atau nama panggilan sahaja (PDPA).</li><li>Setiap murid ada nama &amp; PIN sendiri.</li><li>Hanya nama, tahap, skor &amp; jawapan disimpan.</li></ul></div></div>`;
+}
+function lmsg(t, ok) { const m = $('prbLM'); if (m) { m.className = 'prb-msg ' + (ok ? 'okk' : 'err'); m.textContent = t; } }
+async function doAuth(signup) {
+  const name = ($('prbName').value || '').trim().replace(/\s+/g, ' '), pin = $('prbPin').value.trim();
+  if (Date.now() < P.lockUntil) return lmsg('Terlalu banyak cubaan. Tunggu ' + Math.ceil((P.lockUntil - Date.now()) / 1000) + ' saat.');
+  if (!name || name.length > 30) return lmsg('Masukkan nama (1–30 aksara).');
+  if (!/^\d{4,6}$/.test(pin)) return lmsg('PIN mesti 4 hingga 6 digit.');
+  if (!navigator.onLine) return lmsg('Perlu internet untuk log masuk kali pertama pada peranti ini.');
+  lmsg('Sila tunggu…', true);
+  let r = signup ? await http('/auth/v1/signup', { method: 'POST', body: { email: emailFor(name), password: pwFor(pin) } }) : await http('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: emailFor(name), password: pwFor(pin) } });
+  if (r.net) return lmsg('Tiada sambungan ke pelayan. Cuba lagi.');
+  if (!r.ok || !r.data || !r.data.access_token) {
+    if (signup) { const t = JSON.stringify(r.data || ''); if (/already|registered|exists/i.test(t)) return lmsg('Nama ini sudah didaftarkan. Tekan Log Masuk, atau guna nama lain.'); if (/confirm/i.test(t) || (r.ok && r.data && !r.data.access_token)) return lmsg('Akaun dibuat tetapi pengesahan emel masih aktif di Supabase. Matikan “Confirm email” (lihat panduan).'); return lmsg('Pendaftaran gagal (' + r.status + ').'); }
+    if (r.status === 400 || r.status === 401) { P.fails++; if (P.fails >= 5) { P.lockUntil = Date.now() + 30000; P.fails = 0; return lmsg('Nama atau PIN salah. Terlalu banyak cubaan – tunggu 30 saat.'); } return lmsg('Nama atau PIN salah. Cuba lagi.'); }
+    return lmsg('Log masuk gagal (' + r.status + ').');
+  }
+  P.fails = 0; LS.set(K.last, name); saveSession(r.data, name);
+  await enter(name, signup ? $('prbLv').value : null);
+}
+async function enter(name, newLevel) {
+  P.queue = LS.get(K.q(uid()), []); P.attempts = LS.get(K.c(uid()), []); P.dead = LS.get(K.d(uid()), []); P.profile = LS.get(K.p(uid()), null);
+  if (newLevel) {
+    P.profile = { display_name: name, level: newLevel, daily_goal: 10 }; saveProf();
+    const r = await rest('prb_profiles?on_conflict=user_id', { method: 'POST', body: [P.profile], headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    if (!r.ok) { P.queue.push({ t: 'profile_new', row: Object.assign({}, P.profile) }); saveQueue(); }
+  }
+  await pullAll();
+  if (!P.profile) P.profile = { display_name: name || (P.session && P.session.name) || 'Murid', level: 'p4', daily_goal: 10 };
+  P.level = LV.includes(P.profile.level) ? P.profile.level : 'p4'; P.parentOK = false; P.fc = null; P.recLevel = null;
+  $('prbLogin').style.display = 'none'; $('prbNav').style.display = 'flex';
+  const sv = LS.get(K.s(uid()), null); P.S = sv && sv.steps ? sv : null;
+  flushQueue(); show('hub');
+}
+function logout() {
+  if (P.queue.length && !confirm('Ada ' + P.queue.length + ' rekod belum disimpan ke pelayan. Ia kekal pada peranti ini dan akan dihantar apabila anda log masuk semula dengan internet. Teruskan log keluar?')) return;
+  LS.del(K.sess); P.session = null; P.S = null; P.profile = null; P.attempts = []; P.queue = []; showLogin();
+}
+
+/* ---------- actions ---------- */
+const ACT = {
+  login: () => doAuth(false), signup: () => doAuth(true),
+  lvl(el) { P.level = el.dataset.v; P.scope = 'level'; P.fc = null; queueProfile({ level: P.level }); renderHub(); },
+  scope(el) { P.scope = el.dataset.v; P.fc = null; renderHub(); },
+  start(el) { if (P.S && P.S.items.length && !confirm('Ada sesi belum siap. Mulakan baharu dan buang sesi lama?')) return; startSession(el.dataset.v); },
+  mock() { if (confirm('Ujian Mock: ' + MOCK_N + ' soalan, ' + (MOCK_SEC / 60) + ' minit. Jawapan tidak ditunjukkan sehingga tamat. Mula?')) startSession('mock'); },
+  resume() { const sv = LS.get(K.s(uid()), null); if (!sv) return show('hub'); P.S = sv; show('quiz'); },
+  dropsess() { if (confirm('Buang sesi yang belum siap?')) { clearSess(); renderHub(); } },
+  ans(el) { const st = P.S.steps[P.S.si]; answerSingle(st.opts[+el.dataset.i]); },
+  pl(el) { tapPadan('L', el.dataset.v); }, pr(el) { tapPadan('R', el.dataset.v); },
+  next() { nextStep(); }, say(el) { speak(el.dataset.v); },
+  retry() { const r = P.res; if (!r) return; startSession(r.row.mode, r.def, r.row.retry_of || r.row.client_id); },
+  reclv(el) { P.recLevel = el.dataset.v; renderRecords(); },
+  async refresh() { toast('Memuat semula…'); await flushQueue(); const ok = await pullAll(); toast(ok ? 'Dikemas kini' : 'Tidak dapat sambung – guna data peranti'); renderRecords(); },
+  det(el) { const r = $('det_' + el.dataset.v); if (r) r.style.display = r.style.display === 'none' ? 'table-row' : 'none'; },
+  flip() { P.fc.flip = !P.fc.flip; renderFlash(); },
+  fcknow() { P.fc.i++; P.fc.flip = false; renderFlash(); },
+  fcunk() { const id = P.fc.deck[P.fc.i]; if (!P.fc.unk.includes(id)) P.fc.unk.push(id); P.fc.i++; P.fc.flip = false; renderFlash(); },
+  fcagain() { P.fc = { deck: shuffle(P.fc.unk), i: 0, flip: false, unk: [] }; renderFlash(); },
+  fcnew() { P.fc = null; renderFlash(); },
+  logout,
+  async install() { if (P.installEvt) { P.installEvt.prompt(); P.installEvt = null; } else toast('Guna menu pelayar: Install app / Add to Home Screen'); },
+  async pplogin() {
+    const pin = ($('prbPP').value || '').trim(); if (!/^\d{4,6}$/.test(pin)) return pmsg('PIN mesti 4–6 digit.');
+    const h = await sha('prb-parent:' + uid() + ':' + pin);
+    if (P.profile.parent_pin_hash) { if (h !== P.profile.parent_pin_hash) return pmsg('PIN ibu bapa salah.'); P.parentOK = true; return renderParent(); }
+    if (pin !== ($('prbPP2').value || '').trim()) return pmsg('PIN tidak sama.');
+    queueProfile({ parent_pin_hash: h }); P.parentOK = true; renderParent();
+  },
+  pplock() { P.parentOK = false; renderParent(); },
+  ppchange() { if (confirm('Tetapkan PIN ibu bapa baharu?')) { P.profile.parent_pin_hash = null; P.parentOK = false; queueProfile({ parent_pin_hash: null }); renderParent(); } },
+  goal() { queueProfile({ daily_goal: +$('prbGoal').value || 10 }); pmsg('Sasaran disimpan.', true); },
+  csvA() { const h = ['tarikh', 'tahap', 'mod', 'skop', 'jumlah', 'betul', 'peratus', 'AL_anggaran', 'masa_saat', 'purata_ms', 'cuba_semula', 'masa_tamat']; const rows = P.attempts.map(a => [a.finished_at, a.level, a.mode, a.scope, a.total, a.correct, a.score_pct, a.al, a.duration_sec, a.avg_ms, a.is_retry ? 'ya' : 'tidak', a.timed_out ? 'ya' : 'tidak']); download('peribahasa_' + safeName() + '_percubaan.csv', '﻿' + [h].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv'); },
+  csvB() { const h = ['tarikh', 'tahap', 'mod', 'peribahasa', 'jenis', 'jenis_soalan', 'jawapan_murid', 'jawapan_betul', 'betul', 'masa_ms']; const rows = []; P.attempts.forEach(a => (a.details || []).forEach(i => { const t = byId(i.id); rows.push([a.finished_at, a.level, a.mode, t ? t.idiom : i.id, i.jenis, i.kind, i.chosen, i.answer, i.ok ? 1 : 0, i.ms]); })); download('peribahasa_' + safeName() + '_jawapan.csv', '﻿' + [h].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv'); },
+  json() { download('peribahasa_' + safeName() + '_sandaran_' + sgDay(new Date()) + '.json', JSON.stringify({ app: 'prb', version: 1, exported_at: new Date().toISOString(), profile: { display_name: P.profile.display_name, level: P.profile.level, daily_goal: P.profile.daily_goal }, attempts: P.attempts }, null, 1), 'application/json'); pmsg('Sandaran dimuat turun.', true); }
+};
+async function restoreFile(file) {
+  try {
+    if (file.size > 20e6) return pmsg('Fail terlalu besar.');
+    const j = JSON.parse(await file.text()); if (!j || j.app !== 'prb' || !Array.isArray(j.attempts)) return pmsg('Ini bukan fail sandaran aplikasi ini.');
+    const have = new Set(P.attempts.map(a => a.client_id)); let add = 0, skip = 0;
+    j.attempts.forEach(a => { const r = sanitizeRow(a); if (!r) { skip++; return; } if (have.has(r.client_id)) return; have.add(r.client_id); P.attempts.push(r); P.queue.push({ t: 'attempt', row: r }); add++; });
+    P.attempts.sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at)); saveCache(); saveQueue(); flushQueue();
+    pmsg('Dipulihkan: ' + add + ' rekod baharu' + (skip ? ', ' + skip + ' dilangkau (tidak sah)' : '') + '.', true);
+  } catch (e) { pmsg('Fail tidak dapat dibaca.'); }
+}
+
+/* ---------- boot ---------- */
+function mount() {
+  const root = document.createElement('div'); root.id = 'prbRoot';
+  root.innerHTML = '<div id="prbLogin"></div><div id="prbView"></div><div id="prbToast"></div><div id="prbNav"><button data-go="hub"><b>🏠</b>Pusat</button><button data-go="asal"><b>📖</b>Asal</button><button data-go="records"><b>📊</b>Rekod</button><button data-go="mock"><b>📝</b>Mock</button><button data-go="betulkan"><b>🔁</b>Betulkan</button><button data-go="parent"><b>👪</b>Ibu Bapa</button></div>';
+  document.body.appendChild(root);
+  root.addEventListener('click', e => {
+    const g = e.target.closest('#prbNav [data-go]');
+    if (g) { const v = g.dataset.go; if (v === 'mock') return ACT.mock(); if (v === 'betulkan') return startSession('betulkan'); if (v === 'records') P.recLevel = null; return show(v); }
+    const g2 = e.target.closest('[data-go2]'); if (g2) { if (g2.dataset.go2 === 'records') P.recLevel = null; return show(g2.dataset.go2); }
+    const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) { try { ACT[a.dataset.act](a, e); } catch (er) { console.error(er); } }
+  });
+  root.addEventListener('change', e => { if (e.target.id === 'prbRestore' && e.target.files[0]) restoreFile(e.target.files[0]); });
+  root.addEventListener('keydown', e => { if (e.key === 'Enter' && P.view === 'login') ACT.login(); });
+  window.addEventListener('online', () => { setSync(); flushQueue(); }); window.addEventListener('offline', setSync);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); P.installEvt = e; });
+  setInterval(() => { if (P.queue.length) flushQueue(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) flushQueue(); });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const ss = LS.get(K.sess, null);
+  if (ss && ss.uid && !ss.expired) { P.session = ss; enter(ss.name, null); }
+  else if (ss && ss.uid && ss.expired) { P.session = null; showLogin('Sesi tamat. Sila log masuk semula (rekod belum disimpan kekal pada peranti).'); }
+  else showLogin();
+}
+mount();
+window.__PRB = P;
+})();
+/* ===== END ADD-ON (PRB) SCRIPT ===== */
+</script>
+</body>
+</html>
