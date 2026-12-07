@@ -2487,6 +2487,16 @@ body{padding-bottom:76px}
 #prbToast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#0f172a;color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;z-index:90;display:none;max-width:90%}
 .prb-msg{font-size:13px;padding:8px 10px;border-radius:10px;margin:6px 0;display:none}.prb-msg.err{display:block;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.prb-msg.okk{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
 .prb-sync{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #e2e8f0;background:#fff;color:#475569}
+.prb-narrow{max-width:900px}
+@media(min-width:900px){
+  .prb-wrap{max-width:1180px}
+  #prbView{padding:24px 32px 100px}
+  .prb-card{padding:20px}.prb-h{font-size:19px}.prb-btn{font-size:14px;padding:10px 14px}
+  .prb-hub{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .prb-hub>.prb-card{margin-bottom:0}.prb-hub>.span2{grid-column:1/-1}
+  .prb-opt{font-size:17px;padding:14px 16px}
+  #prbNav{justify-content:center;gap:6px}#prbNav button{flex:0 1 150px;font-size:12px}
+}
 /* ===== END ADD-ON (PRB) STYLES ===== */
 </style>
 <script id="prb-addon">
@@ -2838,23 +2848,23 @@ const alNote = () => `<ul class="prb-ul"><li>AL ialah <b>anggaran sahaja</b> –
 function renderHub() {
   const st = streakInfo(), done = todayDone(), goal = (P.profile && P.profile.daily_goal) || 10, pc = Math.min(100, Math.round(done / goal * 100));
   const saved = uid() && LS.get(K.s(uid()), null), bd = computeBadges(), got = bd.filter(b => b.g).length;
-  V().innerHTML = `<div class="prb-wrap">${topBar('🏠 Pusat Latihan')}
+  V().innerHTML = `<div class="prb-wrap">${topBar('🏠 Pusat Latihan')}<div class="prb-hub">
   <div class="prb-card"><div class="prb-h">Tahap &amp; Skop</div>
     <div>${LV.map(l => `<button class="prb-btn ${P.level === l ? 'sel' : ''}" data-act="lvl" data-v="${l}">${LVN[l]}</button>`).join('')}</div>
     <div style="margin-top:4px"><button class="prb-btn ${P.scope === 'level' ? 'sel' : ''}" data-act="scope" data-v="level">Soalan tahap saya (${poolOf(P.level, 'level').length})</button><button class="prb-btn ${P.scope === 'all' ? 'sel' : ''}" data-act="scope" data-v="all">Semua 60</button></div>
     <ul class="prb-ul"><li>Rekod setiap tahap disimpan berasingan.</li><li>Darjah 3 &amp; 4 berkongsi 30 simpulan bahasa; Darjah 5 &amp; 6 berkongsi 30 peribahasa.</li></ul></div>
-  <div class="prb-card"><div class="prb-grid"><div><div class="prb-sub">🔥 Streak</div><div class="prb-h" style="margin:0">${st} hari</div></div><div><div class="prb-sub">🎯 Sasaran harian: ${done}/${goal} soalan</div><div class="prb-bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div><div><div class="prb-sub">🏅 Lencana</div><div class="prb-h" style="margin:0">${got}/${bd.length}</div></div></div></div>
-  ${saved ? `<div class="prb-card" style="border-color:#fcd34d;background:#fffbeb"><b>Sesi belum siap</b> – ${esc(MODE_LBL[saved.mode] || saved.mode)} (${saved.items.length}/${saved.total} soalan)<br><button class="prb-btn pri" data-act="resume">▶ Sambung</button><button class="prb-btn" data-act="dropsess">Buang sesi</button></div>` : ''}
-  <div class="prb-card"><div class="prb-h">Latihan</div>
+  <div class="prb-card"><div class="prb-grid" style="grid-template-columns:1fr"><div><div class="prb-sub">🔥 Streak</div><div class="prb-h" style="margin:0">${st} hari</div></div><div><div class="prb-sub">🎯 Sasaran harian: ${done}/${goal} soalan</div><div class="prb-bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div><div><div class="prb-sub">🏅 Lencana</div><div class="prb-h" style="margin:0">${got}/${bd.length}</div></div></div></div>
+  ${saved ? `<div class="prb-card span2" style="border-color:#fcd34d;background:#fffbeb"><b>Sesi belum siap</b> – ${esc(MODE_LBL[saved.mode] || saved.mode)} (${saved.items.length}/${saved.total} soalan)<br><button class="prb-btn pri" data-act="resume">▶ Sambung</button><button class="prb-btn" data-act="dropsess">Buang sesi</button></div>` : ''}
+  <div class="prb-card span2"><div class="prb-h">Latihan</div>
     <button class="prb-btn pri" data-act="start" data-v="rawak">🎲 Latihan Rawak (12) – semua jenis</button>
     <div style="margin-top:6px"><button class="prb-btn" data-act="start" data-v="makna">🔤 Maksud → Peribahasa</button><button class="prb-btn" data-act="start" data-v="ayat">✍️ Ayat Betul</button><button class="prb-btn" data-act="start" data-v="padan">🧩 Padankan</button><button class="prb-btn" data-act="start" data-v="jenis">🏷️ Jenis</button></div>
     <div style="margin-top:6px"><button class="prb-btn warn" data-act="mock">📝 Ujian Mock (20 soalan, 15 minit)</button><button class="prb-btn warn" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan (${weakIds(P.level).length})</button><button class="prb-btn" data-go2="flash">🃏 Kad Imbas</button><button class="prb-btn" data-go2="records">📊 Rekod</button></div>
     <ul class="prb-ul"><li>Latihan asal (situasi, petunjuk, kamus) ada di butang 📖 Asal di bawah – skor turut disimpan.</li></ul></div>
-  <div class="prb-card"><div class="prb-h">🏅 Lencana</div><div class="prb-grid">${bd.map(b => `<div class="prb-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="prb-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
+  <div class="prb-card span2"><div class="prb-h">🏅 Lencana</div><div class="prb-grid">${bd.map(b => `<div class="prb-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="prb-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
   <div class="prb-card"><div class="prb-h">🏷️ Jenis Peribahasa</div>${TYPES.map(t => `<div style="margin-bottom:8px"><span class="prb-chip">${t}</span> ${esc(TYPE_INFO[t][0])}<div class="prb-sub">${esc(TYPE_INFO[t][1])} · contoh: <i>${esc(TYPE_INFO[t][2])}</i></div></div>`).join('')}
     <ul class="prb-ul"><li>Jenis bagi 60 peribahasa ialah pengelasan cadangan – semak dengan senarai MOE.</li></ul></div>
   <div class="prb-card"><div class="prb-h">Akaun</div><button class="prb-btn" data-act="install" id="prbInstall">📲 Pasang di skrin utama</button><button class="prb-btn" data-act="logout">🚪 Log keluar</button>
-    <ul class="prb-ul"><li>Android/Chrome: tekan butang Pasang, atau menu ⋮ → Install app.</li><li>iPhone/iPad (Safari): butang Kongsi → Add to Home Screen.</li></ul>${alNote()}</div></div>`;
+    <ul class="prb-ul"><li>Android/Chrome: tekan butang Pasang, atau menu ⋮ → Install app.</li><li>iPhone/iPad (Safari): butang Kongsi → Add to Home Screen.</li></ul>${alNote()}</div></div></div>`;
   setSync();
 }
 
@@ -2873,7 +2883,7 @@ function renderQuiz() {
       return `<button class="prb-opt ${c}" data-act="ans" data-i="${i}" ${ans ? 'disabled' : ''}><b style="color:#64748b">${'ABCD'[i]}.</b> ${esc(o)}</button>`;
     }).join('')}${ans && !mock ? fb(st, S.lastOk) : ''}`;
   }
-  V().innerHTML = `<div class="prb-wrap">${topBar(esc(MODE_LBL[S.mode]))}<div class="prb-card"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px"><span class="prb-chip">${KIND_LBL[st.k]}</span><span><b>${Math.min(done + 1, S.total)}</b> / ${S.total}${mock ? ' · ⏱ <b id="prbClock"></b>' : ''}</span></div><div class="prb-bar" style="margin-bottom:12px"><i style="width:${pc}%"></i></div>${body}</div></div>`;
+  V().innerHTML = `<div class="prb-wrap prb-narrow">${topBar(esc(MODE_LBL[S.mode]))}<div class="prb-card"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px"><span class="prb-chip">${KIND_LBL[st.k]}</span><span><b>${Math.min(done + 1, S.total)}</b> / ${S.total}${mock ? ' · ⏱ <b id="prbClock"></b>' : ''}</span></div><div class="prb-bar" style="margin-bottom:12px"><i style="width:${pc}%"></i></div>${body}</div></div>`;
   setSync(); if (mock) tickClock();
 }
 function fb(st, ok) {
@@ -2895,7 +2905,7 @@ function reviewRows(items) {
 function renderResult() {
   const r = P.res; if (!r) return show('hub'); const a = r.row;
   const orig = a.is_retry ? P.attempts.find(x => x.client_id === a.retry_of) : null;
-  V().innerHTML = `<div class="prb-wrap">${topBar('🎉 Keputusan')}<div class="prb-card" style="text-align:center"><div class="prb-sub">${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' · cuba semula' : ''}${a.timed_out ? ' · masa tamat' : ''}</div><div style="font-size:40px;font-weight:800;color:#047857">${a.correct}/${a.total}</div><div style="font-size:18px">${a.score_pct}% ${alChip(a.al)} <span class="prb-sub">(anggaran${P.level === 'p3' || P.level === 'p4' ? ', rujukan sahaja' : ''})</span></div><div class="prb-sub" style="margin-top:6px">Purata ${(a.avg_ms / 1000).toFixed(1)}s / soalan · jumlah ${Math.floor(a.duration_sec / 60)}m ${a.duration_sec % 60}s</div>${orig ? `<div class="prb-chip amb" style="margin-top:8px">Skor asal kekal: ${orig.correct}/${orig.total} (AL${orig.al})</div>` : ''}${alNote()}
+  V().innerHTML = `<div class="prb-wrap prb-narrow">${topBar('🎉 Keputusan')}<div class="prb-card" style="text-align:center"><div class="prb-sub">${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' · cuba semula' : ''}${a.timed_out ? ' · masa tamat' : ''}</div><div style="font-size:40px;font-weight:800;color:#047857">${a.correct}/${a.total}</div><div style="font-size:18px">${a.score_pct}% ${alChip(a.al)} <span class="prb-sub">(anggaran${P.level === 'p3' || P.level === 'p4' ? ', rujukan sahaja' : ''})</span></div><div class="prb-sub" style="margin-top:6px">Purata ${(a.avg_ms / 1000).toFixed(1)}s / soalan · jumlah ${Math.floor(a.duration_sec / 60)}m ${a.duration_sec % 60}s</div>${orig ? `<div class="prb-chip amb" style="margin-top:8px">Skor asal kekal: ${orig.correct}/${orig.total} (AL${orig.al})</div>` : ''}${alNote()}
   <div style="margin-top:10px"><button class="prb-btn pri" data-act="retry">↻ Cuba Lagi (soalan sama)</button><button class="prb-btn" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan</button><button class="prb-btn" data-go2="records">📊 Rekod</button><button class="prb-btn" data-go2="hub">🏠 Pusat</button></div></div>
   <div class="prb-card"><div class="prb-h">Semakan</div>${reviewRows(a.details)}</div></div>`;
   setSync();
@@ -2931,9 +2941,9 @@ function weakHtml(its) {
 function renderFlash() {
   if (!P.fc) { const pool = poolOf(P.level, P.scope); P.fc = { deck: shuffle(pool.map(x => x.id)), i: 0, flip: false, unk: [] }; }
   const F = P.fc, id = F.deck[F.i];
-  if (id == null) { V().innerHTML = `<div class="prb-wrap">${topBar('🃏 Kad Imbas')}<div class="prb-card"><div class="prb-h">Selesai! 🎉</div>${F.unk.length ? `<button class="prb-btn pri" data-act="fcagain">Ulang ${F.unk.length} kad “belum tahu”</button>` : '<div>Semua kad sudah diketahui.</div>'}<button class="prb-btn" data-act="fcnew">Kad baharu</button><button class="prb-btn" data-go2="hub">🏠 Pusat</button></div></div>`; return setSync(); }
+  if (id == null) { V().innerHTML = `<div class="prb-wrap prb-narrow">${topBar('🃏 Kad Imbas')}<div class="prb-card"><div class="prb-h">Selesai! 🎉</div>${F.unk.length ? `<button class="prb-btn pri" data-act="fcagain">Ulang ${F.unk.length} kad “belum tahu”</button>` : '<div>Semua kad sudah diketahui.</div>'}<button class="prb-btn" data-act="fcnew">Kad baharu</button><button class="prb-btn" data-go2="hub">🏠 Pusat</button></div></div>`; return setSync(); }
   const t = byId(id);
-  V().innerHTML = `<div class="prb-wrap">${topBar('🃏 Kad Imbas')}<div class="prb-sub" style="margin-bottom:6px">Kad ${F.i + 1} / ${F.deck.length} · tidak dikira dalam skor</div><div class="prb-card prb-flip" data-act="flip">${F.flip ? `<div style="font-size:15px;text-align:left;width:100%"><b style="font-size:19px">${esc(t.idiom)}</b> <span class="prb-chip sky">${esc(typeOf(id))}</span><br>Maksud: ${esc(t.meaning)}<br><i style="color:#075985">${esc(t.meaningEn)}</i><br><span class="prb-sub">Contoh: ${esc(fill(t.scenario, t.idiom))}</span></div>` : `<div style="font-size:28px;font-weight:700">${esc(t.idiom)}</div><div class="prb-sub">Ketuk untuk lihat maksud</div>`}</div>
+  V().innerHTML = `<div class="prb-wrap prb-narrow">${topBar('🃏 Kad Imbas')}<div class="prb-sub" style="margin-bottom:6px">Kad ${F.i + 1} / ${F.deck.length} · tidak dikira dalam skor</div><div class="prb-card prb-flip" data-act="flip">${F.flip ? `<div style="font-size:15px;text-align:left;width:100%"><b style="font-size:19px">${esc(t.idiom)}</b> <span class="prb-chip sky">${esc(typeOf(id))}</span><br>Maksud: ${esc(t.meaning)}<br><i style="color:#075985">${esc(t.meaningEn)}</i><br><span class="prb-sub">Contoh: ${esc(fill(t.scenario, t.idiom))}</span></div>` : `<div style="font-size:28px;font-weight:700">${esc(t.idiom)}</div><div class="prb-sub">Ketuk untuk lihat maksud</div>`}</div>
   <button class="prb-btn" data-act="say" data-v="${esc(t.idiom)}">🔊 Sebut</button><button class="prb-btn pri" data-act="fcknow">✅ Tahu</button><button class="prb-btn warn" data-act="fcunk">🔁 Belum tahu</button></div>`;
   setSync();
 }
