@@ -2503,6 +2503,54 @@ body{padding-bottom:76px}
 .prb-wmc{background:#fff;border-radius:20px;padding:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;font-size:15px}
 .prb-wmb{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px;font-size:14.5px;line-height:1.6}
 .prb-ms{line-height:1.8}
+
+/* ===== GAME THEME: colour per section ===== */
+#prbView,#prbLogin,.prb-step{--c:#4f46e5;--c2:#a855f7;--t:#eef2ff;--d:#3730a3}
+#prbView[data-sec=learn],.sec-learn{--c:#2563eb;--c2:#38bdf8;--t:#eff6ff;--d:#1e40af}
+#prbView[data-sec=practise],.sec-practise{--c:#059669;--c2:#34d399;--t:#ecfdf5;--d:#065f46}
+#prbView[data-sec=test],.sec-test{--c:#ea580c;--c2:#fbbf24;--t:#fff7ed;--d:#9a3412}
+#prbView[data-sec=review],.sec-review{--c:#7c3aed;--c2:#c084fc;--t:#f5f3ff;--d:#5b21b6}
+#prbView[data-sec=records]{--c:#0d9488;--c2:#2dd4bf;--t:#f0fdfa;--d:#115e59}
+#prbView[data-sec=parent]{--c:#475569;--c2:#94a3b8;--t:#f1f5f9;--d:#1e293b}
+#prbView{background:linear-gradient(180deg,var(--t) 0,#fff 420px)}
+#prbLogin{background:linear-gradient(160deg,#eef2ff,#fdf2f8 60%,#fff)}
+.prb-h,.prb-hi,.prb-sh,.prb-cta,#prbNav button{font-family:'Lexend','Plus Jakarta Sans',sans-serif}
+.prb-top{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 8px 20px -8px var(--c)}
+.prb-top .prb-h{color:#fff;font-size:20px}.prb-top .prb-sub{color:rgba(255,255,255,.9)}
+.prb-top .prb-btn{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)}.prb-top .prb-fsv{color:#fff}
+.prb-card{border-radius:22px;border:2px solid #e8edf5;box-shadow:0 6px 16px -10px rgba(15,23,42,.25)}
+.prb-btn{border-radius:14px;border-width:2px;font-weight:500;box-shadow:0 3px 0 #cbd5e1;transition:transform .08s}
+.prb-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.prb-btn.pri{background:var(--c,#059669);border-color:var(--d,#047857);box-shadow:0 3px 0 var(--d,#047857);color:#fff}.prb-btn.pri:hover{filter:brightness(1.07);background:var(--c,#059669)}
+.prb-bar{height:12px}.prb-bar>i{background:linear-gradient(90deg,var(--c,#10b981),var(--c2,#14b8a6))}
+.prb-opt{border-width:2px;border-radius:16px;box-shadow:0 3px 0 #e2e8f0;transition:transform .08s,box-shadow .08s}
+.prb-opt:hover:not([disabled]){border-color:var(--c);background:var(--t);transform:translateY(-1px)}
+.prb-opt b:first-child{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:var(--d)!important;margin-right:8px;font-weight:700}
+.prb-chip{border-color:var(--c2,#a7f3d0);background:var(--t,#ecfdf5);color:var(--d,#065f46)}
+/* hero */
+.prb-hero{background:linear-gradient(135deg,#4f46e5,#a855f7 60%,#ec4899);color:#fff;border-radius:26px;padding:22px;margin-bottom:16px;box-shadow:0 14px 30px -14px #6d28d9}
+.prb-hi{font-size:26px;font-weight:700}.prb-sub2{font-size:15px;opacity:.92;margin:2px 0 14px}
+.prb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.prb-stat{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;font-size:20px;line-height:1.2}.prb-stat b{font-size:22px;margin:0 4px}.prb-stat span{display:block;font-size:12px;opacity:.9}.prb-stat .prb-bar{background:rgba(255,255,255,.3);margin-top:6px;height:8px}.prb-stat .prb-bar>i{background:#fde047}
+.prb-cta{display:block;width:100%;font-size:19px;font-weight:700;color:#4c1d95;background:#fde047;border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 5px 0 #ca8a04;transition:transform .08s}.prb-cta:hover{filter:brightness(1.05)}.prb-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #ca8a04}.prb-cta small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.prb-ghost{margin-top:8px;font:inherit;font-size:13px;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:12px;padding:6px 12px;cursor:pointer}
+.prb-lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:13px}.prb-lv .prb-gap{margin-left:10px}
+.prb-lv button{font:inherit;font-size:13px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;cursor:pointer}.prb-lv button.sel{background:#fff;color:#4c1d95;font-weight:700}
+/* 4 steps */
+.prb-steps{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.prb-step{position:relative;background:var(--t);border:2px solid var(--c2);border-radius:24px;padding:18px 18px 14px 74px}
+.prb-sn{position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:700 22px 'Lexend',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--d)}
+.prb-sh{font-size:19px;font-weight:700;color:var(--d)}.prb-sd{font-size:14px;color:#475569;margin:2px 0 10px}
+.prb-step .prb-btn{background:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2)}.prb-step .prb-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d)}
+details.prb-card summary{cursor:pointer;margin:0;list-style:none}details.prb-card summary::-webkit-details-marker{display:none}details.prb-card[open] summary{margin-bottom:8px}
+/* nav */
+#prbNav{border-top:0;box-shadow:0 -6px 20px -10px rgba(15,23,42,.35);border-radius:22px 22px 0 0}
+#prbNav button.on{background:#e0e7ff;color:#3730a3}
+#prbNav button[data-go=asal].on{background:#dbeafe;color:#1e40af}#prbNav button[data-go=mock].on{background:#ffedd5;color:#9a3412}#prbNav button[data-go=betulkan].on{background:#ede9fe;color:#5b21b6}#prbNav button[data-go=records].on{background:#ccfbf1;color:#115e59}#prbNav button[data-go=parent].on{background:#e2e8f0;color:#1e293b}
+@media(min-width:900px){.prb-steps{grid-template-columns:1fr 1fr}.prb-hi{font-size:32px}.prb-hero{padding:28px}.prb-stat b{font-size:26px}}
+@media(max-width:480px){.prb-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.prb-stat{padding:8px;font-size:16px}.prb-stat b{font-size:17px}.prb-step{padding-left:66px}}
+.prb-stat span{display:block;width:100%;white-space:normal;word-break:normal;overflow-wrap:normal;letter-spacing:0;word-spacing:0}
+.prb-top>div:last-child>div{white-space:nowrap}.prb-top .prb-btn{padding:6px 10px}
 /* ===== END ADD-ON (PRB) STYLES ===== */
 </style>
 <script id="prb-addon">
@@ -2845,32 +2893,39 @@ function show(view) {
   document.querySelectorAll('#prbNav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (view === 'quiz' && b.dataset.go === 'hub')));
   if (view === 'asal') { V().style.display = 'none'; clearInterval(show.tm); return; }
   V().style.display = 'block'; V().scrollTop = 0;
+  { const m = P.S && P.S.mode; V().dataset.sec = ({ hub: 'home', records: 'records', flash: 'learn', parent: 'parent' })[view] || (m === 'mock' ? 'test' : m === 'betulkan' ? 'review' : 'practise'); }
   clearInterval(show.tm);
   ({ hub: renderHub, quiz: renderQuiz, result: renderResult, records: renderRecords, flash: renderFlash, parent: renderParent })[view]();
 }
-const topBar = t => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><div><div class="prb-h" style="margin:0">${t}</div><div class="prb-sub">${esc(P.profile ? P.profile.display_name : '')} · ${LVN[P.level]}</div></div><div style="text-align:right"><span id="prbSync" class="prb-sync"></span><div style="margin-top:6px"><button class="prb-btn" data-act="fsdn" title="Kecilkan tulisan">A-</button><b class="prb-fsv" style="font-size:12px">${FS}%</b><button class="prb-btn" data-act="fsup" title="Besarkan tulisan">A+</button></div></div></div>`;
+const topBar = t => `<div class="prb-top" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><div><div class="prb-h" style="margin:0">${t}</div><div class="prb-sub">${esc(P.profile ? P.profile.display_name : '')} · ${LVN[P.level]}</div></div><div style="text-align:right"><span id="prbSync" class="prb-sync"></span><div style="margin-top:6px"><button class="prb-btn" data-act="fsdn" title="Kecilkan tulisan">A-</button><b class="prb-fsv" style="font-size:12px">${FS}%</b><button class="prb-btn" data-act="fsup" title="Besarkan tulisan">A+</button></div></div></div>`;
 const alNote = () => `<ul class="prb-ul"><li>AL ialah <b>anggaran sahaja</b> – bukan gred rasmi MOE / PSLE.</li>${(P.level === 'p3' || P.level === 'p4') ? '<li>Darjah 3 &amp; 4: AL untuk <b>rujukan sahaja</b> (AL sebenar bermula di PSLE Darjah 6).</li>' : ''}<li>Band: AL1 90%+ · AL2 85–89 · AL3 80–84 · AL4 75–79 · AL5 65–74 · AL6 45–64 · AL7 20–44 · AL8 bawah 20.</li></ul>`;
 
 function renderHub() {
   const st = streakInfo(), done = todayDone(), goal = (P.profile && P.profile.daily_goal) || 10, pc = Math.min(100, Math.round(done / goal * 100));
-  const saved = uid() && LS.get(K.s(uid()), null), bd = computeBadges(), got = bd.filter(b => b.g).length;
-  V().innerHTML = `<div class="prb-wrap">${topBar('🏠 Pusat Latihan')}<div class="prb-hub">
-  <div class="prb-card"><div class="prb-h">Tahap &amp; Skop</div>
-    <div>${LV.map(l => `<button class="prb-btn ${P.level === l ? 'sel' : ''}" data-act="lvl" data-v="${l}">${LVN[l]}</button>`).join('')}</div>
-    <div style="margin-top:4px"><button class="prb-btn ${P.scope === 'level' ? 'sel' : ''}" data-act="scope" data-v="level">Soalan tahap saya (${poolOf(P.level, 'level').length})</button><button class="prb-btn ${P.scope === 'all' ? 'sel' : ''}" data-act="scope" data-v="all">Semua 60</button></div>
-    <ul class="prb-ul"><li>Rekod setiap tahap disimpan berasingan.</li><li>Letak tetikus pada mana-mana perkataan, kemudian klik 📖 untuk maksud &amp; contoh ayat (telefon: ketuk; dalam pilihan jawapan: tekan lama).</li><li>Darjah 3 &amp; 4 berkongsi 30 simpulan bahasa; Darjah 5 &amp; 6 berkongsi 30 peribahasa.</li></ul></div>
-  <div class="prb-card"><div class="prb-grid" style="grid-template-columns:1fr"><div><div class="prb-sub">🔥 Streak</div><div class="prb-h" style="margin:0">${st} hari</div></div><div><div class="prb-sub">🎯 Sasaran harian: ${done}/${goal} soalan</div><div class="prb-bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div><div><div class="prb-sub">🏅 Lencana</div><div class="prb-h" style="margin:0">${got}/${bd.length}</div></div></div></div>
-  ${saved ? `<div class="prb-card span2" style="border-color:#fcd34d;background:#fffbeb"><b>Sesi belum siap</b> – ${esc(MODE_LBL[saved.mode] || saved.mode)} (${saved.items.length}/${saved.total} soalan)<br><button class="prb-btn pri" data-act="resume">▶ Sambung</button><button class="prb-btn" data-act="dropsess">Buang sesi</button></div>` : ''}
-  <div class="prb-card span2"><div class="prb-h">Latihan</div>
-    <button class="prb-btn pri" data-act="start" data-v="rawak">🎲 Latihan Rawak (12) – semua jenis</button>
-    <div style="margin-top:6px"><button class="prb-btn" data-act="start" data-v="makna">🔤 Maksud → Peribahasa</button><button class="prb-btn" data-act="start" data-v="ayat">✍️ Ayat Betul</button><button class="prb-btn" data-act="start" data-v="padan">🧩 Padankan</button><button class="prb-btn" data-act="start" data-v="jenis">🏷️ Jenis</button></div>
-    <div style="margin-top:6px"><button class="prb-btn warn" data-act="mock">📝 Ujian Mock (20 soalan, 15 minit)</button><button class="prb-btn warn" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan (${weakIds(P.level).length})</button><button class="prb-btn" data-go2="flash">🃏 Kad Imbas</button><button class="prb-btn" data-go2="records">📊 Rekod</button></div>
-    <ul class="prb-ul"><li>Latihan asal (situasi, petunjuk, kamus) ada di butang 📖 Asal di bawah – skor turut disimpan.</li></ul></div>
-  <div class="prb-card span2"><div class="prb-h">🏅 Lencana</div><div class="prb-grid">${bd.map(b => `<div class="prb-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="prb-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
-  <div class="prb-card"><div class="prb-h">🏷️ Jenis Peribahasa</div>${TYPES.map(t => `<div style="margin-bottom:8px"><span class="prb-chip">${t}</span> ${esc(TYPE_INFO[t][0])}<div class="prb-sub"><span class="prb-en">${esc(TYPE_INFO[t][1])}</span> · contoh: <i>${esc(TYPE_INFO[t][2])}</i></div></div>`).join('')}
-    <ul class="prb-ul"><li>Jenis bagi 60 peribahasa ialah pengelasan cadangan – semak dengan senarai MOE.</li></ul></div>
-  <div class="prb-card"><div class="prb-h">Akaun</div><button class="prb-btn" data-act="install" id="prbInstall">📲 Pasang di skrin utama</button><button class="prb-btn" data-act="logout">🚪 Log keluar</button>
-    <ul class="prb-ul"><li>Android/Chrome: tekan butang Pasang, atau menu ⋮ → Install app.</li><li>iPhone/iPad (Safari): butang Kongsi → Add to Home Screen.</li></ul>${alNote()}</div></div></div>`;
+  const saved = uid() && LS.get(K.s(uid()), null), bd = computeBadges(), got = bd.filter(b => b.g).length, wk = weakIds(P.level).length;
+  const nm = String((P.profile && P.profile.display_name) || '').split('@')[0].split(/\s+/)[0] || 'Pelajar';
+  V().innerHTML = `<div class="prb-wrap">${topBar('🏠 Pusat Latihan')}
+  <div class="prb-hero"><div class="prb-hi">Hai, ${esc(nm)}! 👋</div><div class="prb-sub2">Jom kuasai peribahasa hari ini – ikut 4 langkah di bawah.</div>
+    <div class="prb-stats"><div class="prb-stat">🔥<b>${st}</b><span>hari berturut</span></div><div class="prb-stat">🎯<b>${done}/${goal}</b><span>sasaran hari ini</span><div class="prb-bar"><i style="width:${pc}%"></i></div></div><div class="prb-stat">🏅<b>${got}/${bd.length}</b><span>lencana</span></div></div>
+    ${saved ? `<button class="prb-cta" data-act="resume">▶ Sambung: ${esc(MODE_LBL[saved.mode] || saved.mode)} (${saved.items.length}/${saved.total})</button><button class="prb-ghost" data-act="dropsess">Buang sesi</button>` : `<button class="prb-cta" data-act="start" data-v="rawak">🎲 Mula Latihan Rawak <small>12 soalan · semua jenis</small></button>`}
+    <div class="prb-lv"><span>Tahap:</span>${LV.map(l => `<button class="${P.level === l ? 'sel' : ''}" data-act="lvl" data-v="${l}">${LVN[l]}</button>`).join('')}<span class="prb-gap">Soalan:</span><button class="${P.scope === 'level' ? 'sel' : ''}" data-act="scope" data-v="level">Tahap saya (${poolOf(P.level, 'level').length})</button><button class="${P.scope === 'all' ? 'sel' : ''}" data-act="scope" data-v="all">Semua 60</button></div></div>
+  <div class="prb-steps">
+   <div class="prb-step sec-learn"><div class="prb-sn">1</div><div class="prb-sh">📘 Belajar</div><div class="prb-sd">Kenali peribahasa dahulu sebelum berlatih.</div>
+     <button class="prb-btn pri" data-go2="flash">🃏 Kad Imbas</button><button class="prb-btn" data-go2="asal">📖 Situasi, Petunjuk &amp; Kamus</button></div>
+   <div class="prb-step sec-practise"><div class="prb-sn">2</div><div class="prb-sh">🎮 Berlatih</div><div class="prb-sd">Pilih permainan. Jawapan ditunjukkan selepas setiap soalan.</div>
+     <button class="prb-btn pri" data-act="start" data-v="rawak">🎲 Rawak (semua jenis)</button><button class="prb-btn" data-act="start" data-v="makna">🔤 Maksud → Peribahasa</button><button class="prb-btn" data-act="start" data-v="ayat">✍️ Ayat Betul</button><button class="prb-btn" data-act="start" data-v="padan">🧩 Padankan</button><button class="prb-btn" data-act="start" data-v="jenis">🏷️ Jenis</button></div>
+   <div class="prb-step sec-test"><div class="prb-sn">3</div><div class="prb-sh">⏱️ Uji Diri</div><div class="prb-sd">Ujian Mock: 20 soalan, 15 minit. Jawapan ditunjukkan di hujung.</div>
+     <button class="prb-btn pri" data-act="mock">📝 Mula Ujian Mock</button></div>
+   <div class="prb-step sec-review"><div class="prb-sn">4</div><div class="prb-sh">🔁 Semak &amp; Baiki</div><div class="prb-sd">Betulkan kesilapan dan lihat kemajuan (graf AL anggaran).</div>
+     <button class="prb-btn pri" data-act="start" data-v="betulkan">🔁 Betulkan Kesilapan (${wk})</button><button class="prb-btn" data-go2="records">📊 Rekod &amp; Graf</button></div>
+  </div>
+  <div class="prb-card"><div class="prb-h">🏅 Lencana</div><div class="prb-grid">${bd.map(b => `<div class="prb-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="prb-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
+  <details class="prb-card"><summary class="prb-h">💡 Petua &amp; Jenis Peribahasa</summary>
+    <ul class="prb-ul"><li>Letak tetikus pada mana-mana perkataan, kemudian klik 📖 untuk maksud &amp; contoh ayat (telefon: ketuk; dalam pilihan jawapan: tekan lama).</li><li>Rekod setiap tahap disimpan berasingan.</li><li>Darjah 3 &amp; 4 berkongsi 30 simpulan bahasa; Darjah 5 &amp; 6 berkongsi 30 peribahasa.</li><li>Latihan asal ada di butang 📖 Asal – skor turut disimpan.</li></ul>
+    ${TYPES.map(t => `<div style="margin:8px 0"><span class="prb-chip">${t}</span> ${esc(TYPE_INFO[t][0])}<div class="prb-sub"><span class="prb-en">${esc(TYPE_INFO[t][1])}</span> · contoh: <i>${esc(TYPE_INFO[t][2])}</i></div></div>`).join('')}
+    <ul class="prb-ul"><li>Jenis bagi 60 peribahasa ialah pengelasan cadangan – semak dengan senarai MOE.</li></ul></details>
+  <details class="prb-card"><summary class="prb-h">⚙️ Akaun &amp; Pemasangan</summary><button class="prb-btn" data-act="install" id="prbInstall">📲 Pasang di skrin utama</button><button class="prb-btn" data-act="logout">🚪 Log keluar</button>
+    <ul class="prb-ul"><li>Android/Chrome: tekan butang Pasang, atau menu ⋮ → Install app.</li><li>iPhone/iPad (Safari): butang Kongsi → Add to Home Screen.</li></ul>${alNote()}</details></div>`;
   setSync();
 }
 
